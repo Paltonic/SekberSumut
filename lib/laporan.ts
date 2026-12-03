@@ -75,11 +75,12 @@ export function buatPesanWA(data: LaporanData): string {
     lines.push('_Tidak ada kegiatan pada bulan ini._');
     return lines.join('\n');
   }
+  const M = '```'; // huruf monospace WhatsApp → titik dua jadi sejajar
   const rows = barisLengkap(data.rows);
   rows.forEach((r, i) => {
     lines.push(`${i + 1}. *${clean(r.kegiatan)}*`);
-    lines.push(`    Tanggal : ${formatTanggalKegiatan(r)}`);
-    lines.push(`    Lokasi  : ${clean(r.tempat)}`);
+    lines.push(`    ${M}Tanggal : ${formatTanggalKegiatan(r)}${M}`);
+    lines.push(`    ${M}Lokasi  : ${clean(r.tempat)}${M}`);
     if (i < rows.length - 1) lines.push('');
   });
   lines.push('');
