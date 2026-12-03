@@ -6,7 +6,7 @@ import {
   Pencil, Trash2, X, CalendarRange, History,
 } from 'lucide-react';
 import {
-  Division, EventType, DIVISION_COLORS, DIVISION_LABELS, MONTHS_ID, MONTHS_SHORT_ID, WEEKDAYS_ID,
+  Division, EventType, DIVISION_COLORS, DIVISION_INK, DIVISION_ON, DIVISION_LABELS, MONTHS_ID, MONTHS_SHORT_ID, WEEKDAYS_ID,
   addDays, buildMonthGrid, daysBetween, eventEnd, formatRange, formatWeekdayLong, fromKey,
   isEventOnDate, isMultiDay, sortEvents, toKey, eventTimeLabel,
 } from '../../../lib/events';
@@ -124,7 +124,7 @@ export default function EventCalendar({
     return (
       <div
         className={`ev-card ${isPast ? 'past' : ''} ${compact ? 'compact' : ''}`}
-        style={{ ['--ev-color' as any]: color }}
+        style={{ ['--ev-color' as any]: color, ['--ev-ink' as any]: DIVISION_INK[div], ['--ev-on' as any]: DIVISION_ON[div] }}
         onClick={() => setDetail(e)}
         role="button"
         tabIndex={0}
@@ -136,7 +136,7 @@ export default function EventCalendar({
         </div>
         <div className="ev-card-body">
           <div className="ev-card-tags">
-            <span className="ev-tag" style={{ background: `${color}22`, color, borderColor: `${color}55` }}>
+            <span className="ev-tag" style={{ background: `${color}1F`, color: DIVISION_INK[div], borderColor: `${color}66` }}>
               {DIVISION_LABELS[div]}
             </span>
             {isOngoing && <span className="ev-tag live">Berlangsung</span>}
@@ -302,6 +302,7 @@ export default function EventCalendar({
                               gridColumn: `${s.col + 1} / span ${s.span}`,
                               gridRow: s.lane + 1,
                               ['--ev-color' as any]: color,
+                              ['--ev-on' as any]: DIVISION_ON[s.event.division || 'all'],
                             }}
                             onClick={() => { setSelectedKey(toKey(addDays(week[0], s.col))); setDetail(s.event); }}
                             title={`${s.event.title} • ${formatRange(s.event.date, s.event.endDate)}`}
@@ -386,7 +387,10 @@ export default function EventCalendar({
           <div className="ev-modal ev-detail" onMouseDown={(x) => x.stopPropagation()} role="dialog" aria-modal="true">
             <div
               className="ev-detail-banner"
-              style={{ ['--ev-color' as any]: DIVISION_COLORS[detail.division || 'all'] }}
+              style={{
+                ['--ev-color' as any]: DIVISION_COLORS[detail.division || 'all'],
+                ['--ev-ink' as any]: DIVISION_INK[detail.division || 'all'],
+              }}
             >
               <span className="ev-tag solid">{DIVISION_LABELS[detail.division || 'all']}</span>
               <button type="button" className="ev-icon-btn" onClick={() => setDetail(null)} aria-label="Tutup">

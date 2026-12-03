@@ -1,61 +1,51 @@
 /* app/dashboard/layout.css */
 :root {
-  --primary-yellow: #FACC15;
-  --yellow-glow: rgba(250, 204, 21, 0.4);
+  --primary-yellow: #1C9A0C;
+  --yellow-glow: rgba(28, 154, 12, 0.4);
 
-  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
-  --font-body: 'Inter', 'Segoe UI', sans-serif;
 }
 
 /* ============================== VARIABEL & BASE ============================== */
 .dashboard-container {
   --sidebar-width: 260px;
   --topbar-height: 64px;
-  --accent-yellow: #FACC15;
-  --bg-dark: #090E17;      /* Warna background utama */
-  --bg-card: #111827;      /* Warna card/sidebar */
-  --text-main: #F8FAFC;
-  --text-muted: #94A3B8;
-  --border-color: #1F2937;
+  --accent-yellow: #1C9A0C;
+  --bg-dark: var(--sk-bg-soft);      /* Warna background utama */
+  --bg-card: #FFFFFF;      /* Warna card/sidebar */
+  --text-main: #2B2B2B;
+  --text-muted: #5F6A5C;
+  --border-color: #DCEBD8;
 
   min-height: 100vh;
   background-color: var(--bg-dark);
   color: var(--text-main);
-  font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+  font-family: var(--font-sans);
   display: flex;
   flex-direction: column;
 }
 
-.nav-brand-text {
+.topbar .nav-brand-text {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 3px;
-  line-height: 1;
+  gap: 2px;
+  line-height: 1.15;
 }
 
-.nav-brand-title {
-  font-family: var(--font-display);
-  font-size: 1.08rem;
+/* Logo kiri atas: maskot kecil + nama organisasi, hijau (Brand Guideline) */
+.topbar .nav-brand-title {
+  font-family: var(--font-sans);
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.8px;
-  color: #FFFFFF;
-  text-transform: uppercase;
+  color: var(--sk-green);
   white-space: nowrap;
 }
 
-.brand-accent {
-  color: var(--primary-yellow);
-  text-shadow: 0 0 14px var(--yellow-glow);
-}
-
-.nav-brand-sub {
-  font-family: var(--font-body);
-  font-size: 0.64rem;
+.topbar .nav-brand-sub {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
   font-weight: 600;
-  color: var(--text-dim);
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
+  color: var(--sk-green-dark);
   white-space: nowrap;
 }
 
@@ -80,7 +70,7 @@
 .spinner {
   width: 40px;
   height: 40px;
-  border: 4px solid rgba(255, 255, 255, 0.1);
+  border: 4px solid rgba(28, 154, 12, 0.1);
   border-top-color: var(--accent-yellow);
   border-radius: 50%;
   animation: spin 1s linear infinite;
@@ -105,7 +95,7 @@
 }
 
 .topbar-left { display: flex; align-items: center; gap: 12px; }
-.topbar-logo { height: 40px; width: auto; object-fit: contain; filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.2)); }
+.topbar-logo { height: 40px; width: auto; object-fit: contain; }
 
 .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
 .brand-text h1 { font-size: 15px; font-weight: 800; letter-spacing: 0.05em; color: var(--text-main); margin: 0; }
@@ -133,7 +123,7 @@
   position: absolute; top: calc(100% + 8px); right: 0;
   background-color: var(--bg-card); border: 1px solid var(--border-color);
   border-radius: 12px; padding: 6px; min-width: 160px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 25px rgba(19, 112, 10, 0.15);
   animation: fadeInDown 0.2s ease;
 }
 
@@ -145,10 +135,10 @@
 .logout-item {
   display: flex; align-items: center; gap: 10px; width: 100%;
   padding: 10px 14px; background: transparent; border: none;
-  color: #f87171; font-size: 14px; font-weight: 600;
+  color: #D93025; font-size: 14px; font-weight: 600;
   border-radius: 8px; cursor: pointer; transition: background 0.2s;
 }
-.logout-item:hover { background-color: rgba(248, 113, 113, 0.1); }
+.logout-item:hover { background-color: rgba(217, 48, 37, 0.1); }
 
 /* ============================== MAIN LAYOUT & HAMBURGER ============================== */
 .main-layout { display: flex; flex: 1; position: relative; }
@@ -157,9 +147,9 @@
   position: fixed;
   top: 80px; 
   z-index: 110;
-  background: #111827;
-  border: 1px solid #1F2937;
-  color: #94A3B8;
+  background: #FFFFFF;
+  border: 1px solid #DCEBD8;
+  color: #5F6A5C;
   padding: 8px;
   border-radius: 8px;
   cursor: pointer;
@@ -167,13 +157,13 @@
   align-items: center;
   justify-content: center;
   transition: left 0.3s ease, opacity 0.3s ease, background 0.2s, color 0.2s;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  box-shadow: 0 4px 12px rgba(19, 112, 10, 0.12);
 }
 
 .floating-hamburger:hover {
   opacity: 1 !important;
-  color: #FACC15;
-  background-color: #1F2937;
+  color: #1C9A0C;
+  background-color: #EAF6E7;
 }
 
 .floating-hamburger.open {
@@ -231,11 +221,11 @@
 }
 
 .sidebar-menu a:hover, .menu-item-toggle:hover {
-  background-color: rgba(255, 255, 255, 0.05); color: var(--accent-yellow);
+  background-color: rgba(28, 154, 12, 0.05); color: var(--accent-yellow);
 }
 
 .sidebar-menu a.active {
-  background-color: rgba(250, 204, 21, 0.1);
+  background-color: rgba(28, 154, 12, 0.1);
   color: var(--accent-yellow);
   font-weight: 600;
   border-left: 4px solid var(--accent-yellow);
@@ -268,7 +258,7 @@
 
 /* ============================== RESPONSIVE (MOBILE) ============================== */
 @media (max-width: 1024px) {
-  .sidebar { transform: translateX(-100%); width: 260px; z-index: 45; box-shadow: 4px 0 24px rgba(0,0,0,0.5); }
+  .sidebar { transform: translateX(-100%); width: 260px; z-index: 45; box-shadow: 4px 0 24px rgba(19, 112, 10, 0.15); }
   .sidebar.open { transform: translateX(0); }
   .content-area { margin-left: 0 !important; }
   
@@ -276,7 +266,7 @@
   
   .sidebar-overlay {
     display: block; position: fixed; inset: 0;
-    background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(2px); z-index: 35;
+    background: rgba(43, 43, 43, 0.45); backdrop-filter: blur(2px); z-index: 35;
   }
 
   .dashboard-container[data-sidebar="open"],

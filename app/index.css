@@ -1,4 +1,34 @@
-/* ✅ Yang benar */
+/* ============================================================
+   BRAND SEKBER PMVBI (Pemuda Buddhayana) Provinsi Sumatera Utara
+   Sumber: Brand Guideline v1 (Desember 2026)
+   Proporsi warna: Putih 60% • Hijau 30% • Aksen 10%
+   ============================================================ */
+:root {
+  /* Palet resmi */
+  --sk-green: #1C9A0C;        /* Hijau Sekber: kata besar, tombol, ikon */
+  --sk-green-dark: #13700A;   /* Hijau Tua: kartu penting, teks hijau kecil */
+  --sk-green-light: #EAF6E7;  /* Hijau Muda: latar kartu & kotak isi */
+  --sk-charcoal: #2B2B2B;     /* Arang: judul & teks utama */
+  --sk-white: #FFFFFF;        /* Putih: latar utama */
+  --sk-yellow: #FFC20E;       /* Kuning Aksen: sorotan, maks. 1 per halaman */
+
+  /* Turunan (tint/shade dari palet, untuk UI) */
+  --sk-bg-soft: #F6FAF5;      /* latar halaman dashboard (tint Hijau Muda) */
+  --sk-line: #DCEBD8;         /* garis tipis / border kartu */
+  --sk-line-strong: #C4DDBE;
+  --sk-text-muted: #5F6A5C;   /* teks sekunder */
+  --sk-text-faint: #8E978B;   /* keterangan / placeholder */
+  --sk-danger: #D93025;
+  --sk-warning: #E8A100;
+
+  --sk-radius: 16px;
+  --sk-radius-sm: 10px;
+  --sk-shadow: 0 6px 24px rgba(19, 112, 10, 0.08);
+  --sk-shadow-lg: 0 16px 48px rgba(19, 112, 10, 0.14);
+
+  --font-sans: var(--font-poppins, 'Poppins'), Arial, Helvetica, sans-serif;
+}
+
 html, body {
   margin: 0;
   padding: 0;
@@ -6,6 +36,17 @@ html, body {
   overflow-y: auto;     /* biarkan Y bisa scroll */
   min-height: 100%;
 }
+
+body {
+  background: var(--sk-white);
+  color: var(--sk-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { font-family: inherit; }
+
+::selection { background: var(--sk-green-light); color: var(--sk-green-dark); }
 
 #root, #__next {
   min-height: 100dvh;

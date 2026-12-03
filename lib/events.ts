@@ -27,11 +27,28 @@ export const DIVISION_LABELS: Record<Division, string> = {
   both: 'PMV & Pengurus',
 };
 
+// Warna divisi memakai palet Brand Guideline Sekber
 export const DIVISION_COLORS: Record<Division, string> = {
-  all: '#FACC15',
-  pmv: '#3B82F6',
-  pengurus: '#A78BFA',
-  both: '#2DD4BF',
+  all: '#1C9A0C',      // Hijau Sekber
+  pmv: '#13700A',      // Hijau Tua
+  pengurus: '#2B2B2B', // Arang
+  both: '#FFC20E',     // Kuning Aksen
+};
+
+/** Warna teks di atas blok warna divisi */
+export const DIVISION_ON: Record<Division, string> = {
+  all: '#FFFFFF',
+  pmv: '#FFFFFF',
+  pengurus: '#FFFFFF',
+  both: '#2B2B2B',
+};
+
+/** Warna teks divisi di atas latar putih (kuning terlalu pucat untuk teks) */
+export const DIVISION_INK: Record<Division, string> = {
+  all: '#1C9A0C',
+  pmv: '#13700A',
+  pengurus: '#2B2B2B',
+  both: '#8A6400',
 };
 
 export const MONTHS_ID = [

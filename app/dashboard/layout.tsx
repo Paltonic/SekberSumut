@@ -12,8 +12,8 @@ import {
 import { signOut } from 'firebase/auth';
 import { auth } from '../../lib/firebase'; // Pastikan path ini benar
 import './layout.css';
-import logoIMG from '../assets/sekber_logo.png';
 import logoPMBE from '../assets/logo_pmbe.png';
+import logoIMG from '../assets/sekber_logo.png';
 
 /* ---------- Profil Dummy ---------- */
 const userProfiles: Record<string, any> = {
@@ -258,17 +258,17 @@ const userProfiles: Record<string, any> = {
     avatarUrl: '',
   },
   'Ricky Martin' : {
-    major: 'Sekber PMVBI Sumut', divisi: 'Sekretaris Provinsi',
+    major: 'Sekber PMVBI Sumatera Utara', divisi: 'Sekretaris Provinsi',
     status: 'Aktif', isActive: true, pspStatus: 'Belum Selesai', isPspActive: false,
     avatarUrl: 'https://drive.google.com/file/d/1ZUvHHepub0A4m_lah9y0iz-cTWICUe1S/view?usp=drive_link',
   },
   'Felicia Livana' : {
-    major: 'Sekber PMVBI Sumut', divisi: 'Wakil Sekretaris Provinsi III',
+    major: 'Sekber PMVBI Sumatera Utara', divisi: 'Wakil Sekretaris Provinsi III',
     status: 'Aktif', isActive: true, pspStatus: 'Belum Selesai', isPspActive: false,
     avatarUrl: 'https://drive.google.com/file/d/1OdmiH1ptY8qv_-ymGlqNO-z4N9tDopqa/view?usp=drive_link',
   },
   'Sher Lie' : {
-    major: 'Sekber PMVBI Sumut', divisi: 'Wakil Sekretaris Provinsi IV',
+    major: 'Sekber PMVBI Sumatera Utara', divisi: 'Wakil Sekretaris Provinsi IV',
     status: 'Aktif', isActive: true, pspStatus: 'Belum Selesai', isPspActive: false,
     avatarUrl: 'https://drive.google.com/file/d/1eTCzInNHuqxjksE33zlpo6rAU8F0VJtW/view?usp=drive_link',
   },
@@ -355,14 +355,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         {/* ================= TOPBAR ================= */}
         <header className="topbar">
           <div className="topbar-left">
-            <img src={logoIMG.src} alt="Logo SEKBER" className="topbar-logo" />
+            <img src={logoIMG.src} alt="Logo Sekber PMVBI" className="topbar-logo" />
             <div className="nav-brand-text">
-              <span className="nav-brand-title">
-                SEKBER <span className="brand-accent">PMVBI</span>
-              </span>
-              <span className="nav-brand-sub">
-                Pemuda Buddhayana · Sumut
-              </span>
+              <span className="nav-brand-title">Sekber PMVBI</span>
+              <span className="nav-brand-sub">Sumatera Utara</span>
             </div>
           </div>
           <div className="topbar-right">
@@ -370,7 +366,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <button className="icon-btn"><MessageCircle size={20} /></button>
             <div className="profile-dropdown-container">
               <div className="user-profile-btn" onClick={() => setIsProfileOpen(v => !v)}>
-                <User size={18} style={{ color: '#FACC15' }} />
+                <User size={18} style={{ color: '#1C9A0C' }} />
                 <span>{username || 'User'}</span>
                 <ChevronDown size={16} className={`profile-chevron ${isProfileOpen ? 'rotated' : ''}`} />
               </div>
@@ -461,10 +457,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             {/* Loading Overlay */}
             {isLoading && (
               <div style={{
-                position: 'fixed', inset: 0, background: '#0f172a',
+                position: 'fixed', inset: 0, background: '#FFFFFF',
                 zIndex: 9999, display: 'flex', flexDirection: 'column',
                 alignItems: 'center', justifyContent: 'center', gap: '16px',
-                color: '#fff'
+                color: '#2B2B2B'
               }}>
                 <div className="spinner"></div>
                 <p>Memuat data...</p>

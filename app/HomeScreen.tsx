@@ -22,7 +22,7 @@ const heroSlides = [
     image: bg1.src, 
     title: 'Bersatu dalam',
     highlight: 'Dharma & Karya',
-    subtitle: 'Membangun pemuda Buddhayana Sumatra Utara yang berkarakter, solid, dan berkontribusi nyata bagi masyarakat.'
+    subtitle: 'Membangun pemuda Buddhayana Sumatera Utara yang berkarakter, solid, dan berkontribusi nyata bagi masyarakat.'
   },
   {
     image: bg2.src, 
@@ -75,14 +75,14 @@ export default function HomeScreen() {
         <div className="navbar-inner">
           <a href="#beranda" className="nav-brand">
             <div className="nav-logo-wrap">
-              <img src={logoImg.src} alt="SEKBER PMVBI" className="nav-logo" />
+              <img src={logoImg.src} alt="Logo Sekber PMVBI" className="nav-logo" />
             </div>
             <div className="nav-brand-text">
               <span className="nav-brand-title">
                 SEKBER <span className="brand-accent">PMVBI</span>
               </span>
               <span className="nav-brand-sub">
-                Pemuda Buddhayana · Sumut
+                Pemuda Buddhayana · Sumatera Utara
               </span>
             </div>
           </a>
@@ -329,12 +329,12 @@ export default function HomeScreen() {
               <strong>SEKBER PMVBI</strong> (Sekretariat Bersama Persaudaraan Muda-mudi Vihara-vihara Buddhayana Indonesia) / Perkumpulan Pemuda Buddhayana Indonesia adalah wadah persatuan dan kesatuan yang mengkoordinasi Pemuda-pemudi Buddhis yang tergabung dalam Persaudaraan Muda-Mudi Vihara atau Cetiya Buddhayana di seluruh Indonesia. Mempunyai maksud dan tujuan di bidang sosial keagamaan.
             </p>
             
-            <h4 style={{ color: 'var(--accent, #22c55e)', marginBottom: '0.5rem', fontWeight: 'bold' }}>Visi</h4>
+            <h4 style={{ color: 'var(--sk-green)', marginBottom: '0.5rem', fontWeight: 'bold' }}>Visi</h4>
             <p style={{ marginBottom: '1.5rem', fontSize: '0.95rem' }}>
               Menjadi Persaudaraan Muda-mudi Vihara/Cetiya di Indonesia yang memiliki Semangat Buddhayana dan kepedulian dengan menumbuhkembangkan kapasitas muda-mudi yang kompeten dan memadai melalui sistem pendidikan dan pelatihan yang terstruktur dan terpadu dengan memanfaatkan kemajuan teknologi informasi.
             </p>
 
-            <h4 style={{ color: 'var(--accent, #22c55e)', marginBottom: '0.5rem', fontWeight: 'bold' }}>Misi</h4>
+            <h4 style={{ color: 'var(--sk-green)', marginBottom: '0.5rem', fontWeight: 'bold' }}>Misi</h4>
             <p style={{ fontSize: '0.95rem' }}>
               Mengamalkan dan berbagi tentang esensi Ajaran Buddha secara kontekstual melalui transformasi diri dan transformasi sosial dengan berpegang teguh pada nilai-nilai Non-sektarian, Inklusivisme, Pluralisme, dan Universalisme serta berkeyakinan kepada Dharmakaya (Sanghyang Adi Buddha).
             </p>
@@ -390,18 +390,18 @@ export default function HomeScreen() {
           <div className="footer-grid">
             <div className="footer-col footer-col-brand">
               <div className="footer-brand">
-                <img src={logoImg.src} alt="SEKBER PMVBI" className="footer-logo" />
+                <img src={logoImg.src} alt="Logo Sekber PMVBI" className="footer-logo" />
                 <div className="footer-brand-text">
                   <span className="footer-brand-title">
                     SEKBER <span className="brand-accent">PMVBI</span>
                   </span>
-                  <span className="footer-brand-sub">Pemuda Buddhayana · Sumut</span>
+                  <span className="footer-brand-sub">Pemuda Buddhayana · Sumatera Utara</span>
                 </div>
               </div>
 
               <p className="footer-tagline">Bersatu dalam Dharma &amp; Karya</p>
               <p className="footer-desc">
-                Membangun pemuda Buddhayana Sumatra Utara yang berkarakter, solid,
+                Membangun pemuda Buddhayana Sumatera Utara yang berkarakter, solid,
                 dan berkontribusi nyata bagi masyarakat.
               </p>
 

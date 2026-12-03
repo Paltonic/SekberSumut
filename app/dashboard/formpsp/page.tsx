@@ -118,7 +118,7 @@ export default function PspPage() {
     const data: any[][] = [];
     
     data.push(["FORMULIR IDENTIFIKASI - PROGRAM STANDAR PMV/C", "", "", "", "", "Nama PMV/C", meta.nama, "", "", ""]);
-    data.push(["SEKBER PMVBI (PEMUDA BUDDHAYANA)"]);
+    data.push(["Sekber PMVBI (Pemuda Buddhayana) Provinsi Sumatera Utara"]);
     data.push(["", "", "", "", "", "Kab/Kota", meta.kota, "Tgl. Identifikasi", meta.tanggal, ""]);
     data.push(["Catatan: Pengisian hanya dilakukan pada kolom warna kuning"]);
     data.push([]); 
@@ -241,7 +241,7 @@ export default function PspPage() {
       {/* ---------- PAGE HEADER DENGAN DROPDOWN ---------- */}
       <div className="psp-pageHeader">
         <div>
-          <p className="psp-kicker">SEKBER PMVBI (Pemuda Buddhayana)</p>
+          <p className="psp-kicker">Sekber PMVBI (Pemuda Buddhayana) Provinsi Sumatera Utara</p>
           <h1 className="psp-title">
             Formulir Identifikasi — Program Standar PMV/C
           </h1>
@@ -427,7 +427,7 @@ export default function PspPage() {
                   Lihat Rekap ›
                 </button>
               ) : (
-                <span className="psp-groupNavDone" style={{ color: '#F59E0B', background: 'rgba(245, 158, 11, 0.1)', borderColor: 'rgba(245, 158, 11, 0.25)' }}>
+                <span className="psp-groupNavDone" style={{ color: '#E8A100', background: 'rgba(232, 161, 0, 0.1)', borderColor: 'rgba(232, 161, 0, 0.25)' }}>
                   ⚠ Lengkapi dulu
                 </span>
               )

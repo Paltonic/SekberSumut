@@ -78,7 +78,7 @@ export default function PendataanPage() {
   const generateExcelData = () => {
     const data: any[][] = [];
     data.push(["FORMULIR PENDATAAN PMV/C/B"]);
-    data.push(["SEKBER PMVBI (PEMUDA BUDDHAYANA)"]);
+    data.push(["Sekber PMVBI (Pemuda Buddhayana) Provinsi Sumatera Utara"]);
     data.push([]); 
 
     SECTIONS.forEach(sec => {
@@ -251,7 +251,7 @@ export default function PendataanPage() {
   return (
     <div ref={topRef} className="pd-page">
       <div className="pd-pageHeader">
-        <p className="pd-kicker">SEKBER PMVBI (Pemuda Buddhayana)</p>
+        <p className="pd-kicker">Sekber PMVBI (Pemuda Buddhayana) Provinsi Sumatera Utara</p>
         <h1 className="pd-title">Formulir Pendataan PMV/C/B</h1>
       </div>
 
@@ -290,7 +290,7 @@ export default function PendataanPage() {
             >
               ‹ Sebelumnya
             </button>
-            <span style={{ fontSize: '13px', color: '#94A3B8' }}>
+            <span style={{ fontSize: '13px', color: '#5F6A5C' }}>
               Halaman {currentStep + 1} dari {totalSteps}
             </span>
             {isLast ? (
@@ -330,10 +330,10 @@ export default function PendataanPage() {
             </div>
             
             <div className="pd-modalBody">
-              <p style={{ fontSize: '13px', color: '#94A3B8', margin: 0 }}>
+              <p style={{ fontSize: '13px', color: '#5F6A5C', margin: 0 }}>
                 Pastikan semua data sudah benar. Saat Anda mengunduh, file Excel dan dokumen PDF/Excel yang dilampirkan akan dijadikan satu dalam bentuk file ZIP.
               </p>
-              <div style={{ background: '#090E17', padding: '16px', borderRadius: '8px', border: '1px solid #374151', fontSize: '13px' }}>
+              <div style={{ background: '#FFFFFF', padding: '16px', borderRadius: '8px', border: '1px solid #C4DDBE', fontSize: '13px' }}>
                 <strong style={{ color: 'var(--primary)', display: 'block', marginBottom: '8px' }}>Data PMV:</strong>
                 <div>Nama: {formData['namaPmv'] || '-'}</div>
                 <div>Alamat: {formData['alamat'] || '-'}</div>
@@ -361,7 +361,7 @@ export default function PendataanPage() {
               >
                 {isDownloading ? 'Menyiapkan ZIP...' : '⬇ Download ZIP (Excel + Lampiran)'}
               </button>
-              <button className="pd-btn" onClick={resetAll} style={{ color: 'var(--notexist)', borderColor: 'rgba(239, 68, 68, 0.4)' }}>
+              <button className="pd-btn" onClick={resetAll} style={{ color: 'var(--notexist)', borderColor: 'rgba(217, 48, 37, 0.4)' }}>
                 Reset Data
               </button>
             </div>

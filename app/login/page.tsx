@@ -145,7 +145,7 @@ export default function LoginPage() {
         <div className="login-card">
           <div className="login-header">
             <div className="login-logo">
-              <img src={logoImg.src} alt="SEKBER PMVBI Logo" />
+              <img src={logoImg.src} alt="Logo Sekber PMVBI" />
             </div>
             <h2>Login</h2>
             <p>Silakan masuk ke akun Anda</p>
