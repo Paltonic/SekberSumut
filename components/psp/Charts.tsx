@@ -39,16 +39,16 @@ export function ThresholdScale({ persen }: { persen: number }) {
     { k: "Hijau" as const, from: AMBANG.hijau, to: 1, label: "65–100%" },
   ];
   return (
-    <div className="scale">
-      <div className="scale-bar">
+    <div className="rp-scale">
+      <div className="rp-scale-bar">
         {seg.map((s) => (
           <div key={s.k} style={{ width: `${(s.to - s.from) * 100}%`, background: WARNA[s.k].solid }} />
         ))}
-        <div className="scale-marker" style={{ left: `${Math.min(Math.max(persen, 0), 1) * 100}%` }}>
+        <div className="rp-scale-marker" style={{ left: `${Math.min(Math.max(persen, 0), 1) * 100}%` }}>
           <span>▼</span>
         </div>
       </div>
-      <div className="scale-labels">
+      <div className="rp-scale-labels">
         {seg.map((s) => (
           <div key={s.k} style={{ width: `${(s.to - s.from) * 100}%` }}>
             <b style={{ color: WARNA[s.k].text }}>{s.k}</b> {s.label}
@@ -63,7 +63,7 @@ export function ThresholdScale({ persen }: { persen: number }) {
 export function StackedBar({ jumlah, height = 14, showLabels = false }: { jumlah: Record<Kategori, number>; height?: number; showLabels?: boolean }) {
   const total = URUTAN.reduce((a, k) => a + jumlah[k], 0) || 1;
   return (
-    <div className="stack" style={{ height }}>
+    <div className="rp-stack" style={{ height }}>
       {URUTAN.filter((k) => jumlah[k] > 0).map((k) => (
         <div
           key={k}
@@ -79,7 +79,7 @@ export function StackedBar({ jumlah, height = 14, showLabels = false }: { jumlah
 
 export function Legend({ tampilkanKosong }: { tampilkanKosong: boolean }) {
   return (
-    <div className="legend">
+    <div className="rp-legend">
       {URUTAN.filter((k) => k !== "Kosong" || tampilkanKosong).map((k) => (
         <span key={k}>
           <i style={{ background: WARNA[k].solid }} /> {k} · {WARNA[k].label}

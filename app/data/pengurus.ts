@@ -49,3 +49,17 @@ export function seksiOf(username: string): string | null {
 export function isKetuaBidang(username: string): boolean {
   return !!seksiOf(username);
 }
+
+// ============================================================
+// HAK AKSES PSP
+// ============================================================
+/** Username admin (login lewat Firebase di app/login/page.tsx) */
+export const ADMIN_USERNAMES = ['Admin Sekber'];
+
+/** Seksi yang boleh membuka Recap PSP selain admin */
+export const SEKSI_RECAP_PSP = 'Pengembangan SDM';
+
+/** Recap PSP hanya untuk Admin Sekber dan Ketua Bidang PSDM */
+export function bisaAksesRecapPSP(username: string): boolean {
+  return ADMIN_USERNAMES.includes(username) || seksiOf(username) === SEKSI_RECAP_PSP;
+}

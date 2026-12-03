@@ -105,25 +105,25 @@ export default function RecapPSP() {
   return (
     <div className="psp">
       <div className="psp-wrap">
-      <div className="topbar no-print">
-        <div className="brand">
-          <div className="logo">PSP</div>
+      <div className="rp-topbar rp-no-print">
+        <div className="rp-brand">
+          <div className="rp-logo">PSP</div>
           <div>
             <b>Recap Identifikasi PSP</b>
             <small>{NAMA_SEKBER}</small>
           </div>
         </div>
         {hasil.length > 0 && (
-          <div className="actions">
-            <button className="btn ghost" disabled={sibuk} onClick={() => inputRef.current?.click()}>
+          <div className="rp-actions">
+            <button className="rp-btn rp-ghost" disabled={sibuk} onClick={() => inputRef.current?.click()}>
               + Tambah file
             </button>
             {hasil.length > 1 && (
-              <button className="btn ghost" disabled={sibuk} onClick={unduhSatu}>
+              <button className="rp-btn rp-ghost" disabled={sibuk} onClick={unduhSatu}>
                 ⬇ PDF {data?.namaPMV}
               </button>
             )}
-            <button className="btn" disabled={sibuk} onClick={hasil.length > 1 ? unduhSemua : unduhSatu}>
+            <button className="rp-btn" disabled={sibuk} onClick={hasil.length > 1 ? unduhSemua : unduhSatu}>
               {hasil.length > 1 ? `⬇ Unduh semua PDF (${hasil.length})` : "⬇ Unduh PDF"}
             </button>
           </div>
@@ -143,9 +143,9 @@ export default function RecapPSP() {
       />
 
       {ekspor && (
-        <div className="progress no-print">
+        <div className="rp-progress rp-no-print">
           Membuat PDF {Math.min(ekspor.selesai + 1, ekspor.total)} dari {ekspor.total}: <b>{ekspor.nama}</b>
-          <div className="progress-bar">
+          <div className="rp-progress-bar">
             <div style={{ width: `${(ekspor.selesai / ekspor.total) * 100}%` }} />
           </div>
         </div>
@@ -153,7 +153,7 @@ export default function RecapPSP() {
 
       {hasil.length === 0 && (
         <section
-          className={`drop no-print${drag ? " drag" : ""}`}
+          className={`rp-drop rp-no-print${drag ? " rp-drag" : ""}`}
           onClick={() => inputRef.current?.click()}
           onDragOver={(e) => {
             e.preventDefault();
@@ -166,16 +166,16 @@ export default function RecapPSP() {
             tambah(e.dataTransfer.files);
           }}
         >
-          <div className="drop-icon">📊</div>
+          <div className="rp-drop-icon">📊</div>
           <h1>Unggah Formulir Identifikasi PSP</h1>
           <p>Seret semua file Excel ke sini atau klik untuk memilih. Setiap PMV/C akan mendapat PDF recap masing-masing.</p>
-          <p className="muted small">File diproses langsung di browser Anda, tidak diunggah ke server mana pun.</p>
-          {proses && <p className="small">Memproses…</p>}
+          <p className="rp-muted rp-small">File diproses langsung di browser Anda, tidak diunggah ke server mana pun.</p>
+          {proses && <p className="rp-small">Memproses…</p>}
         </section>
       )}
 
       {galat.length > 0 && (
-        <div className="alert no-print">
+        <div className="rp-alert rp-no-print">
           {galat.map((g) => (
             <p key={g}>❌ {g}</p>
           ))}
@@ -184,9 +184,9 @@ export default function RecapPSP() {
 
       {hasil.length > 1 && (
         <>
-          <nav className="tabs no-print">
+          <nav className="rp-tabs rp-no-print">
             {hasil.map((d, i) => (
-              <button key={i} className={i === aktif ? "tab active" : "tab"} onClick={() => setAktif(i)}>
+              <button key={i} className={i === aktif ? "rp-tab rp-active" : "rp-tab"} onClick={() => setAktif(i)}>
                 <i style={{ background: WARNA[d.status].solid }} />
                 {d.namaPMV} <span>{persenID(d.persen, 0)}</span>
                 <em
@@ -202,7 +202,7 @@ export default function RecapPSP() {
               </button>
             ))}
           </nav>
-          <div className="no-print">
+          <div className="rp-no-print">
             <Comparison list={hasil} onPilih={setAktif} />
           </div>
         </>
@@ -211,15 +211,15 @@ export default function RecapPSP() {
       {data && <Report data={data} />}
 
       {hasil.length === 1 && (
-        <div className="center no-print">
-          <button className="btn ghost" disabled={sibuk} onClick={() => hapus(0)}>
+        <div className="rp-center rp-no-print">
+          <button className="rp-btn rp-ghost" disabled={sibuk} onClick={() => hapus(0)}>
             Ganti file
           </button>
         </div>
       )}
 
       {panggung && (
-        <div className="pdf-stage" ref={panggungRef} aria-hidden>
+        <div className="rp-pdf-stage" ref={panggungRef} aria-hidden>
           <Report data={panggung} />
         </div>
       )}

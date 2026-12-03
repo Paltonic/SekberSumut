@@ -16,7 +16,7 @@ function kelompok<T>(arr: T[], key: (x: T) => string) {
 
 function Badge({ k, besar }: { k: Kategori; besar?: boolean }) {
   return (
-    <span className={`badge${besar ? " badge-lg" : ""}`} style={{ background: WARNA[k].soft, color: WARNA[k].text, borderColor: WARNA[k].solid }}>
+    <span className={`rp-badge${besar ? " rp-badge-lg" : ""}`} style={{ background: WARNA[k].soft, color: WARNA[k].text, borderColor: WARNA[k].solid }}>
       <i style={{ background: WARNA[k].solid }} />
       {k === "Kosong" ? "Belum diisi" : k}
     </span>
@@ -26,43 +26,43 @@ function Badge({ k, besar }: { k: Kategori; besar?: boolean }) {
 function KartuPerbaikan({ b }: { b: Butir }) {
   const w = WARNA[b.kategori];
   return (
-    <article className="fix-card" data-pdf-block style={{ borderLeftColor: w.solid }}>
+    <article className="rp-fix-card" data-pdf-block style={{ borderLeftColor: w.solid }}>
       <header>
-        <span className="fix-no" style={{ background: w.solid, color: b.kategori === "Kuning" ? "#422006" : "#fff" }}>
+        <span className="rp-fix-no" style={{ background: w.solid, color: b.kategori === "Kuning" ? "#422006" : "#fff" }}>
           {b.no}
         </span>
         <div>
-          <div className="fix-path">
+          <div className="rp-fix-path">
             {b.komponen} › {b.item}
           </div>
           <h4>{b.subItem}</h4>
         </div>
       </header>
-      <p className="fix-ind">{b.indikator}</p>
-      <div className="fix-grid">
-        <div className="fix-now" style={{ background: w.soft }}>
+      <p className="rp-fix-ind">{b.indikator}</p>
+      <div className="rp-fix-grid">
+        <div className="rp-fix-now" style={{ background: w.soft }}>
           <small>Kondisi saat ini</small>
           <p>{b.kondisiTerpilih || (b.kategori === "Kosong" ? "Belum diisi pada formulir." : "-")}</p>
         </div>
         {b.kondisi.good && (
-          <div className="fix-target">
+          <div className="rp-fix-target">
             <small>Target (Exist, good)</small>
             <p>{b.kondisi.good}</p>
           </div>
         )}
       </div>
       {b.keterangan && (
-        <p className="fix-note">
+        <p className="rp-fix-note">
           <b>Keterangan PMV/C:</b> {b.keterangan}
         </p>
       )}
       {b.penjelasan && (
         <>
-          <details className="fix-more no-print">
+          <details className="rp-fix-more rp-no-print">
             <summary>Penjelasan tambahan</summary>
             <p>{b.penjelasan}</p>
           </details>
-          <p className="fix-more print-only">
+          <p className="rp-fix-more rp-print-only">
             <b>Penjelasan tambahan:</b> {b.penjelasan}
           </p>
         </>
@@ -88,54 +88,54 @@ export default function Report({ data }: { data: HasilIdentifikasi }) {
   const terlemah = perItem.filter((i) => i.persen < 0.5).slice(0, 3).map((i) => i.nama);
 
   return (
-    <div className="report">
+    <div className="rp-report">
       {/* ---------- Halaman 1: ringkasan ---------- */}
-      <section className="hero" data-pdf-block>
-        <div className="hero-top">
+      <section className="rp-hero" data-pdf-block>
+        <div className="rp-hero-top">
           <div>
-            <div className="eyebrow">Recap Formulir Identifikasi · Program Standar PMV/C</div>
+            <div className="rp-eyebrow">Recap Formulir Identifikasi · Program Standar PMV/C</div>
             <h1>{data.namaPMV}</h1>
-            <div className="meta">
+            <div className="rp-meta">
               {data.kabKota && <span>📍 {data.kabKota}</span>}
               {data.tanggal && <span>🗓️ Diidentifikasi {data.tanggal}</span>}
               <span>{total} butir penilaian</span>
             </div>
           </div>
-          <div className="org">{NAMA_SEKBER}</div>
+          <div className="rp-org">{NAMA_SEKBER}</div>
         </div>
 
-        <div className="hero-body">
-          <div className="ring-wrap">
+        <div className="rp-hero-body">
+          <div className="rp-ring-wrap">
             <ScoreRing persen={data.persen} status={data.status} />
-            <div className="status-line">
+            <div className="rp-status-line">
               Hasil Identifikasi PSP <Badge k={data.status} besar />
             </div>
           </div>
           <div className="hero-right">
-            <div className="stat-grid">
+            <div className="rp-stat-grid">
               {(["Hijau", "Kuning", "Merah"] as Kategori[]).concat(jumlah.Kosong ? ["Kosong"] : []).map((k) => (
-                <div key={k} className="stat" style={{ background: WARNA[k].soft, borderColor: WARNA[k].solid }}>
-                  <div className="stat-num" style={{ color: WARNA[k].text }}>
+                <div key={k} className="rp-stat" style={{ background: WARNA[k].soft, borderColor: WARNA[k].solid }}>
+                  <div className="rp-stat-num" style={{ color: WARNA[k].text }}>
                     {jumlah[k]}
                   </div>
-                  <div className="stat-lbl">
+                  <div className="rp-stat-lbl">
                     <b>{k === "Kosong" ? "Belum diisi" : k}</b>
                     <span>{WARNA[k].label}</span>
                   </div>
-                  <div className="stat-pct">{persenID(jumlah[k] / total, 0)}</div>
+                  <div className="rp-stat-pct">{persenID(jumlah[k] / total, 0)}</div>
                 </div>
               ))}
             </div>
             <ThresholdScale persen={data.persen} />
-            <p className="calc">
+            <p className="rp-calc">
               Poin {data.poin} dari {data.poinMaks} (Hijau ×2, Kuning ×1, Merah ×0) · Status pengisian:{" "}
-              <b className={data.lengkap ? "ok" : "warn"}>{data.lengkap ? "Lengkap" : "Belum lengkap"}</b>
+              <b className={data.lengkap ? "rp-ok" : "rp-warn"}>{data.lengkap ? "Lengkap" : "Belum lengkap"}</b>
             </p>
           </div>
         </div>
 
         {(terlemah.length > 0 || terkuat.length > 0) && (
-          <div className="insight">
+          <div className="rp-insight">
             {terlemah.length > 0 && (
               <p>
                 🎯 <b>Fokus utama:</b> {terlemah.join(", ")}.
@@ -153,7 +153,7 @@ export default function Report({ data }: { data: HasilIdentifikasi }) {
         )}
 
         {data.peringatan.length > 0 && (
-          <div className="alert">
+          <div className="rp-alert">
             {data.peringatan.map((p) => (
               <p key={p}>⚠️ {p}</p>
             ))}
@@ -161,18 +161,18 @@ export default function Report({ data }: { data: HasilIdentifikasi }) {
         )}
       </section>
 
-      <section className="card komp-card" data-pdf-block>
+      <section className="rp-card rp-komp-card" data-pdf-block>
         <h2>Skor per Komponen</h2>
-        <div className="komp-grid">
+        <div className="rp-komp-grid">
           {perKomponen.map((k) => (
-            <div key={k.nama} className="komp">
-              <div className="komp-head">
+            <div key={k.nama} className="rp-komp">
+              <div className="rp-komp-head">
                 <h3>{k.nama}</h3>
                 <Badge k={k.status} />
               </div>
-              <div className="komp-pct">{persenID(k.persen, 1)}</div>
+              <div className="rp-komp-pct">{persenID(k.persen, 1)}</div>
               <StackedBar jumlah={k.jumlah} height={22} showLabels />
-              <div className="komp-sub">
+              <div className="rp-komp-sub">
                 {k.list.length} butir · {k.jumlah.Hijau} hijau · {k.jumlah.Kuning} kuning · {k.jumlah.Merah} merah
               </div>
             </div>
@@ -180,23 +180,23 @@ export default function Report({ data }: { data: HasilIdentifikasi }) {
         </div>
       </section>
 
-      <section className="card break-before" data-pdf-block data-pdf-break>
-        <div className="card-head">
+      <section className="rp-card rp-break-before" data-pdf-block data-pdf-break>
+        <div className="rp-card-head">
           <h2>Skor per Item</h2>
           <Legend tampilkanKosong={jumlah.Kosong > 0} />
         </div>
-        <p className="muted">Diurutkan dari skor terendah, supaya yang paling perlu perhatian ada di atas.</p>
-        <div className="item-rows">
+        <p className="rp-muted">Diurutkan dari skor terendah, supaya yang paling perlu perhatian ada di atas.</p>
+        <div className="rp-item-rows">
           {perItem.map((i) => (
-            <div key={i.nama} className="item-row">
-              <div className="item-name">
+            <div key={i.nama} className="rp-item-row">
+              <div className="rp-item-name">
                 <b>{i.nama}</b>
                 <small>{i.komponen}</small>
               </div>
-              <div className="item-bar">
+              <div className="rp-item-bar">
                 <StackedBar jumlah={i.jumlah} height={20} showLabels />
               </div>
-              <div className="item-pct" style={{ color: WARNA[i.status].text }}>
+              <div className="rp-item-pct" style={{ color: WARNA[i.status].text }}>
                 {persenID(i.persen, 0)}
               </div>
             </div>
@@ -212,22 +212,22 @@ export default function Report({ data }: { data: HasilIdentifikasi }) {
       ]
         .filter((s) => s.list.length)
         .map((s) => (
-          <section key={s.k} className="card break-before">
-            <div className="sec-head" data-pdf-block data-pdf-break data-pdf-keep-next>
-              <div className="card-head">
+          <section key={s.k} className="rp-card rp-break-before">
+            <div className="rp-sec-head" data-pdf-block data-pdf-break data-pdf-keep-next>
+              <div className="rp-card-head">
                 <h2>
-                  <span className="dot" style={{ background: WARNA[s.k].solid }} /> {s.judul}
+                  <span className="rp-dot" style={{ background: WARNA[s.k].solid }} /> {s.judul}
                 </h2>
-                <span className="count">{s.list.length} butir</span>
+                <span className="rp-count">{s.list.length} butir</span>
               </div>
-              <p className="muted">{s.sub}</p>
+              <p className="rp-muted">{s.sub}</p>
             </div>
             {kelompok(s.list, (b) => b.item).map(([item, list]) => (
-              <div key={item} className="fix-group">
+              <div key={item} className="rp-fix-group">
                 <h3 data-pdf-block data-pdf-keep-next>
                   {item} <span>({list.length})</span>
                 </h3>
-                <div className="fix-list">
+                <div className="rp-fix-list">
                   {list.map((b) => (
                     <KartuPerbaikan key={b.no} b={b} />
                   ))}
@@ -238,19 +238,19 @@ export default function Report({ data }: { data: HasilIdentifikasi }) {
         ))}
 
       {hijau.length > 0 && (
-        <section className="card break-before">
-          <div className="sec-head" data-pdf-block data-pdf-break data-pdf-keep-next>
-            <div className="card-head">
+        <section className="rp-card rp-break-before">
+          <div className="rp-sec-head" data-pdf-block data-pdf-break data-pdf-keep-next>
+            <div className="rp-card-head">
               <h2>
-                <span className="dot" style={{ background: WARNA.Hijau.solid }} /> Sudah Baik (Hijau)
+                <span className="rp-dot" style={{ background: WARNA.Hijau.solid }} /> Sudah Baik (Hijau)
               </h2>
-              <span className="count">{hijau.length} butir</span>
+              <span className="rp-count">{hijau.length} butir</span>
             </div>
-            <p className="muted">Pertahankan. Butir-butir ini sudah memenuhi standar.</p>
+            <p className="rp-muted">Pertahankan. Butir-butir ini sudah memenuhi standar.</p>
           </div>
-          <div className="good-grid">
+          <div className="rp-good-grid">
             {kelompok(hijau, (b) => b.item).map(([item, list]) => (
-              <div key={item} className="good-box" data-pdf-block>
+              <div key={item} className="rp-good-box" data-pdf-block>
                 <h4>{item}</h4>
                 <ul>
                   {list.map((b) => (
@@ -266,7 +266,7 @@ export default function Report({ data }: { data: HasilIdentifikasi }) {
         </section>
       )}
 
-      <footer className="report-foot">
+      <footer className="rp-report-foot">
         Dibuat otomatis dari file <b>{data.fileName}</b> · Rumus: % Hasil = total poin ÷ (2 × jumlah butir terisi). Merah 0–29,9% · Kuning 30–64,9% · Hijau 65–100%.
         <br />
         {NAMA_SEKBER}

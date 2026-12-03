@@ -14,7 +14,7 @@ import { auth } from '../../lib/firebase'; // Pastikan path ini benar
 import './layout.css';
 import ThemeToggle from '../components/app/ThemeToggle';
 import InstallAppButton from '../components/app/InstallAppButton';
-import { PENGURUS, isKetuaBidang } from '../data/pengurus';
+import { PENGURUS, isKetuaBidang, bisaAksesRecapPSP } from '../data/pengurus';
 import logoPMBE from '../assets/logo_pmbe.png';
 import logoIMG from '../assets/sekber_logo.png';
 
@@ -269,13 +269,24 @@ const userProfiles: Record<string, any> = {
 };
 
 /* ---------- Menu ---------- */
-const menuItems = [
+type SubMenu = { name: string; href: string; onlyRecapPSP?: boolean };
+type MenuItem = {
+  name: string; href: string; hasSubmenu: boolean;
+  subItems?: SubMenu[]; onlyKetuaBidang?: boolean;
+};
+
+const menuItems: MenuItem[] = [
   { name: 'Dashboard',       href: '/dashboard', hasSubmenu: false },
   { name: 'Profil Pengurus', href: '#', hasSubmenu: true,
     subItems: [{ name: 'Wasekprov', href: '#' }, { name: 'Bidang Humas', href: '#' }] },
   { name: 'List PMV/C',      href: '#', hasSubmenu: true,
     subItems: [{ name: 'PMV A', href: '#' }, { name: 'PMV B', href: '#' }, { name: 'PMV C', href: '#' }] },
-  { name: 'Program Standar PMV/C(PSP)', href: '/dashboard/formpsp', hasSubmenu: false },
+  { name: 'Program Standar PMV/C (PSP)', href: '#', hasSubmenu: true,
+    subItems: [
+      { name: 'Pengisian PSP', href: '/dashboard/formpsp' },
+      // Hanya tampil untuk Admin Sekber & Ketua Bidang PSDM (lihat bisaAksesRecapPSP)
+      { name: 'Recap PSP', href: '/dashboard/psp/recap', onlyRecapPSP: true },
+    ] },
   { name: 'Pengkinian Data', href:'/dashboard/formpendataan', hasSubmenu:false },
   // Hanya tampil untuk akun Ketua Bidang (lihat app/data/pengurus.ts → seksi)
   { name: 'Laporan Kegiatan', href: '/dashboard/laporan', hasSubmenu: false, onlyKetuaBidang: true },
@@ -336,6 +347,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     localStorage.removeItem('username');
     router.push('/login');
   };
+
+  // Buka otomatis menu yang berisi halaman yang sedang dibuka
+  useEffect(() => {
+    const induk = menuItems.find((m) => m.subItems?.some((s) => s.href === pathname));
+    if (induk) setOpenMenus((prev) => (prev.includes(induk.name) ? prev : [...prev, induk.name]));
+  }, [pathname]);
 
   const toggleDropdown = (name: string) => {
     setOpenMenus(prev =>
@@ -418,9 +435,19 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                       </div>
                       {isOpen && (
                         <ul className="sub-menu">
-                          {item.subItems?.map(sub => (
-                            <li key={sub.name}><a href={sub.href}>{sub.name}</a></li>
-                          ))}
+                          {item.subItems
+                            ?.filter((sub) => !sub.onlyRecapPSP || bisaAksesRecapPSP(username))
+                            .map((sub) => (
+                              <li key={sub.name}>
+                                {sub.href.startsWith('/') ? (
+                                  <Link href={sub.href} className={pathname === sub.href ? 'active' : ''}>
+                                    {sub.name}
+                                  </Link>
+                                ) : (
+                                  <a href={sub.href}>{sub.name}</a>
+                                )}
+                              </li>
+                            ))}
                         </ul>
                       )}
                     </li>
