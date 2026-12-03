@@ -136,7 +136,7 @@ export default function EventCalendar({
         </div>
         <div className="ev-card-body">
           <div className="ev-card-tags">
-            <span className="ev-tag" style={{ background: `${color}1F`, color: DIVISION_INK[div], borderColor: `${color}66` }}>
+            <span className="ev-tag ev-tag-div">
               {DIVISION_LABELS[div]}
             </span>
             {isOngoing && <span className="ev-tag live">Berlangsung</span>}

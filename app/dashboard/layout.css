@@ -1,6 +1,6 @@
 /* app/dashboard/layout.css */
 :root {
-  --primary-yellow: #1C9A0C;
+  --primary-yellow: var(--sk-green);
   --yellow-glow: rgba(28, 154, 12, 0.4);
 
 }
@@ -9,12 +9,12 @@
 .dashboard-container {
   --sidebar-width: 260px;
   --topbar-height: 64px;
-  --accent-yellow: #1C9A0C;
-  --bg-dark: var(--sk-bg-soft);      /* Warna background utama */
-  --bg-card: #FFFFFF;      /* Warna card/sidebar */
-  --text-main: #2B2B2B;
-  --text-muted: #5F6A5C;
-  --border-color: #DCEBD8;
+  --accent-yellow: var(--sk-green);
+  --bg-dark: var(--sk-bg);      /* Warna background utama */
+  --bg-card: var(--sk-surface);      /* Warna card/sidebar */
+  --text-main: var(--sk-text);
+  --text-muted: var(--sk-muted);
+  --border-color: var(--sk-line);
 
   min-height: 100vh;
   background-color: var(--bg-dark);
@@ -37,7 +37,7 @@
   font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 700;
-  color: var(--sk-green);
+  color: var(--sk-green-text);
   white-space: nowrap;
 }
 
@@ -45,7 +45,7 @@
   font-family: var(--font-sans);
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--sk-green-dark);
+  color: var(--sk-green-dark-text);
   white-space: nowrap;
 }
 
@@ -135,7 +135,7 @@
 .logout-item {
   display: flex; align-items: center; gap: 10px; width: 100%;
   padding: 10px 14px; background: transparent; border: none;
-  color: #D93025; font-size: 14px; font-weight: 600;
+  color: var(--sk-danger); font-size: 14px; font-weight: 600;
   border-radius: 8px; cursor: pointer; transition: background 0.2s;
 }
 .logout-item:hover { background-color: rgba(217, 48, 37, 0.1); }
@@ -147,9 +147,9 @@
   position: fixed;
   top: 80px; 
   z-index: 110;
-  background: #FFFFFF;
-  border: 1px solid #DCEBD8;
-  color: #5F6A5C;
+  background: var(--sk-surface);
+  border: 1px solid var(--sk-line);
+  color: var(--sk-muted);
   padding: 8px;
   border-radius: 8px;
   cursor: pointer;
@@ -162,8 +162,8 @@
 
 .floating-hamburger:hover {
   opacity: 1 !important;
-  color: #1C9A0C;
-  background-color: #EAF6E7;
+  color: var(--sk-green-text);
+  background-color: var(--sk-surface-2);
 }
 
 .floating-hamburger.open {

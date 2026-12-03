@@ -5,17 +5,17 @@
   flex-direction: column;
   min-height: 100vh;
   height: 100vh; 
-  background-color: #FFFFFF;
+  background-color: var(--sk-surface);
   font-family: var(--font-sans);
-  color: #2B2B2B;
+  color: var(--sk-text);
   overflow: hidden; 
 }
 
 /* ================= TOPBAR ================= */
 .topbar {
   height: 64px;
-  background: #FFFFFF;
-  border-bottom: 1px solid #DCEBD8;
+  background: var(--sk-surface);
+  border-bottom: 1px solid var(--sk-line);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -45,7 +45,7 @@
 .brand-text h1 {
   font-size: 15px; 
   font-weight: 800; 
-  color: #2B2B2B;
+  color: var(--sk-text);
   margin: 0;
   letter-spacing: 0.5px;
 }
@@ -53,7 +53,7 @@
 .brand-text h1.sec{
   font-size: 15px; 
   font-weight: 800; 
-  color: #1C9A0C;
+  color: var(--sk-green-text);
   margin: 0;
   letter-spacing: 0.5px;
 }
@@ -62,7 +62,7 @@
   display: flex;
   align-items: center;
   gap: 24px;
-  color: #5F6A5C;
+  color: var(--sk-muted);
 }
 
 .icon-btn {
@@ -76,7 +76,7 @@
 }
 
 .icon-btn:hover {
-  color: #1C9A0C;
+  color: var(--sk-green-text);
 }
 
 .user-profile-btn {
@@ -84,14 +84,14 @@
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  border-left: 1px solid #DCEBD8;
+  border-left: 1px solid var(--sk-line);
   padding-left: 16px;
 }
 
 .user-profile-btn span {
   font-size: 14px;
   font-weight: 600;
-  color: #2B2B2B;
+  color: var(--sk-text);
 }
 
 /* ================= LAYOUT UTAMA ================= */
@@ -105,8 +105,8 @@
 /* ================= SIDEBAR ================= */
 .sidebar {
   width: 256px;
-  background: #FFFFFF;
-  border-right: 1px solid #DCEBD8;
+  background: var(--sk-surface);
+  border-right: 1px solid var(--sk-line);
   display: flex;
   flex-direction: column;
   height: calc(100vh - 64px); 
@@ -122,7 +122,7 @@
 
 .sidebar-search {
   padding: 12px 16px; 
-  border-bottom: 1px solid #DCEBD8;
+  border-bottom: 1px solid var(--sk-line);
   flex-shrink: 0;
   box-sizing: border-box;
   width: 100%;
@@ -136,23 +136,23 @@
 
 .search-wrapper input {
   width: 100%;
-  background: #FFFFFF;
-  border: 1px solid #C4DDBE;
+  background: var(--sk-surface);
+  border: 1px solid var(--sk-line-strong);
   border-radius: 6px; 
   padding: 6px 30px 6px 10px; 
   font-size: 13px; 
-  color: #2B2B2B;
+  color: var(--sk-text);
   outline: none;
   box-sizing: border-box;
   transition: border-color 0.2s;
 }
 
 .search-wrapper input::placeholder {
-  color: #8E978B;
+  color: var(--sk-faint);
 }
 
 .search-wrapper input:focus {
-  border-color: #1C9A0C;
+  border-color: var(--sk-green);
 }
 
 .search-icon {
@@ -160,7 +160,7 @@
   right: 10px;
   top: 50%;
   transform: translateY(-50%);
-  color: #8E978B;
+  color: var(--sk-faint);
   width: 14px;
   height: 14px;
   pointer-events: none;
@@ -183,22 +183,22 @@
   align-items: center;
   padding: 10px 16px;
   text-decoration: none;
-  color: #5F6A5C;
+  color: var(--sk-muted);
   font-size: 14px;
   border-radius: 8px;
   transition: all 0.2s;
 }
 
 .sidebar-menu a:hover {
-  background-color: #EAF6E7;
-  color: #1C9A0C;
+  background-color: var(--sk-surface-2);
+  color: var(--sk-green-text);
 }
 
 .sidebar-menu a.active {
   background-color: rgba(28, 154, 12, 0.1);
-  color: #1C9A0C;
+  color: var(--sk-green-text);
   font-weight: 600;
-  border-left: 4px solid #1C9A0C;
+  border-left: 4px solid var(--sk-green);
   border-radius: 0 8px 8px 0;
 }
 
@@ -220,10 +220,10 @@
 
 /* ================= KARTU-KARTU ================= */
 .card {
-  background: #FFFFFF;
+  background: var(--sk-surface);
   border-radius: 12px;
   box-shadow: 0 4px 20px rgba(19, 112, 10, 0.09);
-  border: 1px solid #DCEBD8;
+  border: 1px solid var(--sk-line);
   padding: 24px;
   margin-bottom: 24px;
 }
@@ -239,13 +239,13 @@
 .welcome-text h1 {
   font-size: 24px;
   font-weight: 700;
-  color: #1C9A0C;
+  color: var(--sk-green-text);
   margin: 0 0 8px 0;
 }
 
 .welcome-text p {
   font-size: 14px;
-  color: #5F6A5C;
+  color: var(--sk-muted);
   max-width: 500px;
   line-height: 1.6;
   margin: 0 0 12px 0;
@@ -259,10 +259,10 @@
 }
 
 .calendar-box {
-  border: 1px solid #DCEBD8;
+  border: 1px solid var(--sk-line);
   border-radius: 12px;
   padding: 20px;
-  background: #FFFFFF;
+  background: var(--sk-surface);
   display: flex;
   flex-direction: column;
 }
@@ -273,17 +273,17 @@
   align-items: center;
   margin-bottom: 20px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #DCEBD8;
+  border-bottom: 1px solid var(--sk-line);
   font-weight: 700;
   font-size: 16px;
-  color: #2B2B2B;
+  color: var(--sk-text);
 }
 
 .calendar-header button {
-  background: #EAF6E7;
-  border: 1px solid #C4DDBE;
+  background: var(--sk-surface-2);
+  border: 1px solid var(--sk-line-strong);
   cursor: pointer;
-  color: #5F6A5C;
+  color: var(--sk-muted);
   padding: 6px;
   border-radius: 8px;
   display: flex;
@@ -293,9 +293,9 @@
 }
 
 .calendar-header button:hover {
-  background: #1C9A0C;
+  background: var(--sk-green);
   color: #FFFFFF;
-  border-color: #1C9A0C;
+  border-color: var(--sk-green);
 }
 
 .calendar-days {
@@ -305,7 +305,7 @@
   text-align: center;
   font-size: 12px;
   font-weight: 700;
-  color: #8E978B;
+  color: var(--sk-faint);
   margin-bottom: 12px;
   text-transform: uppercase;
 }
@@ -327,24 +327,24 @@
   margin: 0 auto;
   font-size: 14px;
   font-weight: 500;
-  color: #2B2B2B;
+  color: var(--sk-text);
   cursor: pointer;
   border-radius: 50%;
   transition: all 0.2s ease;
 }
 
 .calendar-dates span:hover {
-  background-color: #EAF6E7;
-  color: #1C9A0C;
+  background-color: var(--sk-surface-2);
+  color: var(--sk-green-text);
   transform: scale(1.1);
 }
 
 .calendar-dates span.muted {
-  color: #5F6A5C;
+  color: var(--sk-muted);
 }
 
 .calendar-dates span.active-date {
-  background-color: #1C9A0C;
+  background-color: var(--sk-green);
   color: #FFFFFF;
   font-weight: 700;
   box-shadow: 0 4px 12px rgba(28, 154, 12, 0.3);
@@ -354,7 +354,7 @@
 .event-list-title {
   font-size: 14px;
   font-weight: 700;
-  color: #2B2B2B;
+  color: var(--sk-text);
   margin: 0 0 12px 0;
   display: flex;
   align-items: center;
@@ -362,8 +362,8 @@
 }
 
 .event-item {
-  background-color: #FFFFFF;
-  border: 1px solid #DCEBD8;
+  background-color: var(--sk-surface);
+  border: 1px solid var(--sk-line);
   padding: 12px;
   border-radius: 8px;
   margin-bottom: 12px;
@@ -371,37 +371,37 @@
 }
 
 .event-item:hover {
-  border-color: #1C9A0C;
+  border-color: var(--sk-green);
 }
 
 .event-item h4 {
   margin: 0 0 4px 0;
   font-size: 14px;
-  color: #1C9A0C;
+  color: var(--sk-green-text);
 }
 
 .event-item p {
   margin: 0;
   font-size: 12px;
-  color: #5F6A5C;
+  color: var(--sk-muted);
 }
 
 .empty-state {
   font-size: 14px;
-  color: #5F6A5C;
+  color: var(--sk-muted);
   font-style: italic;
-  background: #FFFFFF;
+  background: var(--sk-surface);
   padding: 12px;
   border-radius: 8px;
-  border: 1px dashed #C4DDBE;
+  border: 1px dashed var(--sk-line-strong);
 }
 
 /* ================= PROFIL & ADMINISTRASI ================= */
 .section-title {
   font-size: 18px;
   font-weight: 700;
-  color: #2B2B2B;
-  border-left: 4px solid #1C9A0C;
+  color: var(--sk-text);
+  border-left: 4px solid var(--sk-green);
   padding-left: 8px;
   margin: 0 0 16px 0;
   display: flex;
@@ -411,7 +411,7 @@
 
 .section-title a {
   font-size: 12px;
-  color: #1C9A0C;
+  color: var(--sk-green-text);
   text-decoration: none;
   display: flex;
   align-items: center;
@@ -439,13 +439,13 @@
 
 .profile-name {
   font-weight: 700;
-  color: #2B2B2B;
+  color: var(--sk-text);
   margin: 0 0 4px 0;
 }
 
 .profile-major {
   font-size: 14px;
-  color: #5F6A5C;
+  color: var(--sk-muted);
   margin: 0 0 16px 0;
 }
 
@@ -454,7 +454,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 16px;
   width: 100%;
-  border-top: 1px solid #DCEBD8;
+  border-top: 1px solid var(--sk-line);
   padding-top: 16px;
   font-size: 12px;
 }
@@ -462,7 +462,7 @@
 .status-item p {
   margin: 0 0 4px 0;
   font-weight: 600;
-  color: #5F6A5C;
+  color: var(--sk-muted);
 }
 
 .status-value {
@@ -473,8 +473,8 @@
   font-weight: 500;
 }
 
-.status-value.red { color: #D93025; }
-.status-value.green { color: #1C9A0C; }
+.status-value.red { color: var(--sk-danger); }
+.status-value.green { color: var(--sk-green-text); }
 
 /* ================= OVERLAY & RESPONSIVE ================= */
 .sidebar-overlay {
@@ -521,19 +521,19 @@
   align-items: center;
   padding: 10px 16px;
   cursor: pointer;
-  color: #5F6A5C;
+  color: var(--sk-muted);
   font-size: 14px;
   border-radius: 8px;
   transition: all 0.2s;
 }
 
 .menu-item-toggle:hover {
-  background-color: #EAF6E7;
-  color: #1C9A0C;
+  background-color: var(--sk-surface-2);
+  color: var(--sk-green-text);
 }
 
 .menu-item-toggle.active {
-  color: #1C9A0C;
+  color: var(--sk-green-text);
 }
 
 .chevron-icon {
@@ -548,7 +548,7 @@
   list-style: none;
   padding: 4px 0 4px 16px;
   margin: 0;
-  border-left: 2px solid #DCEBD8;
+  border-left: 2px solid var(--sk-line);
   margin-left: 16px;
 }
 
@@ -560,15 +560,15 @@
   display: block;
   padding: 8px 16px;
   text-decoration: none;
-  color: #5F6A5C;
+  color: var(--sk-muted);
   font-size: 13px;
   border-radius: 6px;
   transition: all 0.2s;
 }
 
 .sub-menu a:hover {
-  background-color: #EAF6E7;
-  color: #1C9A0C;
+  background-color: var(--sk-surface-2);
+  color: var(--sk-green-text);
 }
 
 /* ================= DROPDOWN PROFIL (TOPBAR) ================= */
@@ -581,7 +581,7 @@
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  border-left: 1px solid #DCEBD8;
+  border-left: 1px solid var(--sk-line);
   padding-left: 16px;
   padding-top: 8px;
   padding-bottom: 8px;
@@ -595,7 +595,7 @@
 .user-profile-btn span {
   font-size: 14px;
   font-weight: 600;
-  color: #2B2B2B;
+  color: var(--sk-text);
 }
 
 .profile-chevron {
@@ -611,8 +611,8 @@
   top: calc(100% + 8px);
   right: 0;
   width: 180px;
-  background: #FFFFFF;
-  border: 1px solid #DCEBD8;
+  background: var(--sk-surface);
+  border: 1px solid var(--sk-line);
   border-radius: 8px;
   box-shadow: 0 10px 25px rgba(19, 112, 10, 0.15);
   overflow: hidden;
@@ -633,7 +633,7 @@
   padding: 12px 16px;
   background: transparent;
   border: none;
-  color: #D93025; 
+  color: var(--sk-danger); 
   font-size: 14px;
   font-weight: 600;
   text-align: left;

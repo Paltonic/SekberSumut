@@ -427,7 +427,7 @@ export default function PspPage() {
                   Lihat Rekap ›
                 </button>
               ) : (
-                <span className="psp-groupNavDone" style={{ color: '#E8A100', background: 'rgba(232, 161, 0, 0.1)', borderColor: 'rgba(232, 161, 0, 0.25)' }}>
+                <span className="psp-groupNavDone" style={{ color: 'var(--sk-warning)', background: 'rgba(232, 161, 0, 0.1)', borderColor: 'rgba(232, 161, 0, 0.25)' }}>
                   ⚠ Lengkapi dulu
                 </span>
               )

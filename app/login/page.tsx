@@ -7,6 +7,7 @@ import { User, Lock, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '../../lib/firebase'; // Sesuaikan path jika perlu
 import './LoginPage.css';
+import ThemeToggle from '../components/app/ThemeToggle';
 import logoImg from '../assets/sekber_logo.png'; 
 import loginImg from '../assets/bg_login.png'; 
 
@@ -129,6 +130,7 @@ export default function LoginPage() {
 
   return (
     <div className="login-container">
+      <ThemeToggle className="login-theme" />
       {/* SISI KIRI */}
       <div className="login-left">
         <img src={loginImg.src} alt="Background Kampus" />

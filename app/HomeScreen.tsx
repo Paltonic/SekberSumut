@@ -8,8 +8,10 @@ import mascotImg from './assets/mascoot.png'
 import EventCalendar from './components/events/EventCalendar'
 import { useEvents } from './components/events/useEvents'
 import { isPublicEvent } from '../lib/events'
+import ThemeToggle from './components/app/ThemeToggle'
+import InstallAppButton from './components/app/InstallAppButton'
 
-const APP_VERSION = 'v2.1.2'
+const APP_VERSION = 'v3.0.1'
 const APP_CREDIT = '© 2026 FLik FLip. All rights reserved.'
 
 // Pastikan Anda sudah meng-import gambar Anda di sini
@@ -97,11 +99,15 @@ export default function HomeScreen() {
           </nav>
 
           <div className="nav-actions">
+            <InstallAppButton />
+            <ThemeToggle />
             <Link href="/login" className="nav-btn primary">
               Log in
             </Link>
             <a href="#kontak" className="nav-btn secondary">Contact Us</a>
           </div>
+
+          <ThemeToggle className="nav-theme" />
 
           {/* TOMBOL HAMBURGER DENGAN FUNGSI ONCLICK */}
           <button 
@@ -122,6 +128,7 @@ export default function HomeScreen() {
               <a href="#tentang" onClick={() => setIsMenuOpen(false)}>About</a>
               <a href="#kontak" onClick={() => setIsMenuOpen(false)}>Contact</a>
               
+              <InstallAppButton className="mobile-install" />
               <div className="mobile-menu-actions">
                 <Link href="/login" className="nav-btn primary" onClick={() => setIsMenuOpen(false)}>
                   Log in
@@ -329,12 +336,12 @@ export default function HomeScreen() {
               <strong>SEKBER PMVBI</strong> (Sekretariat Bersama Persaudaraan Muda-mudi Vihara-vihara Buddhayana Indonesia) / Perkumpulan Pemuda Buddhayana Indonesia adalah wadah persatuan dan kesatuan yang mengkoordinasi Pemuda-pemudi Buddhis yang tergabung dalam Persaudaraan Muda-Mudi Vihara atau Cetiya Buddhayana di seluruh Indonesia. Mempunyai maksud dan tujuan di bidang sosial keagamaan.
             </p>
             
-            <h4 style={{ color: 'var(--sk-green)', marginBottom: '0.5rem', fontWeight: 'bold' }}>Visi</h4>
+            <h4 style={{ color: 'var(--sk-green-text)', marginBottom: '0.5rem', fontWeight: 'bold' }}>Visi</h4>
             <p style={{ marginBottom: '1.5rem', fontSize: '0.95rem' }}>
               Menjadi Persaudaraan Muda-mudi Vihara/Cetiya di Indonesia yang memiliki Semangat Buddhayana dan kepedulian dengan menumbuhkembangkan kapasitas muda-mudi yang kompeten dan memadai melalui sistem pendidikan dan pelatihan yang terstruktur dan terpadu dengan memanfaatkan kemajuan teknologi informasi.
             </p>
 
-            <h4 style={{ color: 'var(--sk-green)', marginBottom: '0.5rem', fontWeight: 'bold' }}>Misi</h4>
+            <h4 style={{ color: 'var(--sk-green-text)', marginBottom: '0.5rem', fontWeight: 'bold' }}>Misi</h4>
             <p style={{ fontSize: '0.95rem' }}>
               Mengamalkan dan berbagi tentang esensi Ajaran Buddha secara kontekstual melalui transformasi diri dan transformasi sosial dengan berpegang teguh pada nilai-nilai Non-sektarian, Inklusivisme, Pluralisme, dan Universalisme serta berkeyakinan kepada Dharmakaya (Sanghyang Adi Buddha).
             </p>

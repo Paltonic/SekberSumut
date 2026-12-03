@@ -4,22 +4,43 @@
    Proporsi warna: Putih 60% • Hijau 30% • Aksen 10%
    ============================================================ */
 :root {
-  /* Palet resmi */
-  --sk-green: #1C9A0C;        /* Hijau Sekber: kata besar, tombol, ikon */
-  --sk-green-dark: #13700A;   /* Hijau Tua: kartu penting, teks hijau kecil */
-  --sk-green-light: #EAF6E7;  /* Hijau Muda: latar kartu & kotak isi */
-  --sk-charcoal: #2B2B2B;     /* Arang: judul & teks utama */
-  --sk-white: #FFFFFF;        /* Putih: latar utama */
+  /* ---------- Palet resmi (tetap, tidak berubah di dark mode) ---------- */
+  --sk-green-brand: #1C9A0C;  /* Hijau Sekber */
+  --sk-green-dark-brand: #13700A; /* Hijau Tua */
+  --sk-green-light-brand: #EAF6E7; /* Hijau Muda */
+  --sk-charcoal-brand: #2B2B2B; /* Arang */
   --sk-yellow: #FFC20E;       /* Kuning Aksen: sorotan, maks. 1 per halaman */
 
-  /* Turunan (tint/shade dari palet, untuk UI) */
-  --sk-bg-soft: #F6FAF5;      /* latar halaman dashboard (tint Hijau Muda) */
+  /* ---------- Token semantik — MODE TERANG (default) ---------- */
+  --sk-bg: #F6FAF5;           /* latar halaman (tint Hijau Muda) */
+  --sk-surface: #FFFFFF;      /* latar utama kartu, navbar, input */
+  --sk-surface-2: #EAF6E7;    /* kartu/kotak isi hijau muda */
+  --sk-text: #2B2B2B;         /* judul & teks utama (Arang) */
+  --sk-muted: #5F6A5C;        /* teks sekunder */
+  --sk-faint: #8E978B;        /* keterangan / placeholder */
   --sk-line: #DCEBD8;         /* garis tipis / border kartu */
   --sk-line-strong: #C4DDBE;
-  --sk-text-muted: #5F6A5C;   /* teks sekunder */
-  --sk-text-faint: #8E978B;   /* keterangan / placeholder */
+  --sk-green: #1C9A0C;        /* tombol, ikon, blok warna */
+  --sk-green-dark: #13700A;   /* hover, kartu penting */
+  --sk-green-text: #1C9A0C;   /* teks hijau di atas latar */
+  --sk-green-dark-text: #13700A;
   --sk-danger: #D93025;
   --sk-warning: #E8A100;
+  --sk-overlay: rgba(43, 43, 43, 0.45);
+
+  /* warna divisi kalender */
+  --sk-div-all: #1C9A0C;      --sk-div-all-ink: #1C9A0C;      --sk-div-all-on: #FFFFFF;
+  --sk-div-pmv: #13700A;      --sk-div-pmv-ink: #13700A;      --sk-div-pmv-on: #FFFFFF;
+  --sk-div-pengurus: #2B2B2B; --sk-div-pengurus-ink: #2B2B2B; --sk-div-pengurus-on: #FFFFFF;
+  --sk-div-both: #FFC20E;     --sk-div-both-ink: #8A6400;     --sk-div-both-on: #2B2B2B;
+
+  /* alias lama (dipakai beberapa file) */
+  --sk-white: var(--sk-surface);
+  --sk-green-light: var(--sk-surface-2);
+  --sk-charcoal: var(--sk-text);
+  --sk-bg-soft: var(--sk-bg);
+  --sk-text-muted: var(--sk-muted);
+  --sk-text-faint: var(--sk-faint);
 
   --sk-radius: 16px;
   --sk-radius-sm: 10px;
@@ -27,6 +48,40 @@
   --sk-shadow-lg: 0 16px 48px rgba(19, 112, 10, 0.14);
 
   --font-sans: var(--font-poppins, 'Poppins'), Arial, Helvetica, sans-serif;
+  color-scheme: light;
+}
+
+/* ---------- Token semantik — MODE GELAP ----------
+   Berbasis Arang (#2B2B2B) dan tint Hijau Tua; hijau dicerahkan
+   hanya untuk teks agar tetap terbaca di latar gelap. */
+:root[data-theme='dark'] {
+  --sk-bg: #1F231E;
+  --sk-surface: #2B2B2B;
+  --sk-surface-2: #273725;
+  --sk-text: #F1F5F0;
+  --sk-muted: #B7C2B4;
+  --sk-faint: #8D998A;
+  --sk-line: #3A4537;
+  --sk-line-strong: #4C5C48;
+  --sk-green: #1C9A0C;
+  --sk-green-dark: #13700A;
+  --sk-green-text: #5CC24A;
+  --sk-green-dark-text: #84D375;
+  --sk-danger: #F2766C;
+  --sk-warning: #FFC20E;
+  --sk-overlay: rgba(0, 0, 0, 0.6);
+
+  --sk-div-pengurus: #E6EBE5; --sk-div-pengurus-ink: #E6EBE5; --sk-div-pengurus-on: #2B2B2B;
+  --sk-div-all-ink: #5CC24A;  --sk-div-pmv-ink: #84D375;      --sk-div-both-ink: #FFC20E;
+
+  --sk-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  --sk-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+/* Transisi halus saat ganti mode */
+html.sk-theme-anim, html.sk-theme-anim * {
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease !important;
 }
 
 html, body {
@@ -38,15 +93,15 @@ html, body {
 }
 
 body {
-  background: var(--sk-white);
-  color: var(--sk-charcoal);
+  background: var(--sk-surface);
+  color: var(--sk-text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 button, input, select, textarea { font-family: inherit; }
 
-::selection { background: var(--sk-green-light); color: var(--sk-green-dark); }
+::selection { background: var(--sk-surface-2); color: var(--sk-green-dark-text); }
 
 #root, #__next {
   min-height: 100dvh;

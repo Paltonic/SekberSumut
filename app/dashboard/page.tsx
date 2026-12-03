@@ -36,10 +36,10 @@ const JABATAN_BY_USERNAME: Record<string, string> = {
 type UserRole = 'admin' | 'pmv' | 'pengurus' | 'member';
 
 const ROLE_META: Record<UserRole, { label: string; color: string; Icon: any }> = {
-  admin:    { label: 'Admin',    color: '#1C9A0C', Icon: Shield },
-  pmv:      { label: 'PMV/C',    color: '#13700A', Icon: HeartHandshake },
-  pengurus: { label: 'Pengurus', color: '#2B2B2B', Icon: Users },
-  member:   { label: 'Anggota',  color: '#5F6A5C', Icon: Users },
+  admin:    { label: 'Admin',    color: 'var(--sk-green-text)', Icon: Shield },
+  pmv:      { label: 'PMV/C',    color: 'var(--sk-green-dark-text)', Icon: HeartHandshake },
+  pengurus: { label: 'Pengurus', color: 'var(--sk-text)', Icon: Users },
+  member:   { label: 'Anggota',  color: 'var(--sk-muted)', Icon: Users },
 };
 
 // ================= FUNGSI PINTAR UNTUK GAMBAR (GOOGLE DRIVE) =================
@@ -128,9 +128,9 @@ export default function DashboardPage() {
     return (
       <span style={{
         display: 'inline-flex', alignItems: 'center', gap: 4,
-        background: `${color}22`, color, padding: '2px 10px',
+        background: `color-mix(in srgb, ${color} 13%, transparent)`, color, padding: '2px 10px',
         borderRadius: 999, fontSize: 12, fontWeight: 600,
-        border: `1px solid ${color}55`
+        border: `1px solid color-mix(in srgb, ${color} 33%, transparent)`
       }}>
         <Icon size={12} /> {jabatan}
       </span>
@@ -156,7 +156,7 @@ export default function DashboardPage() {
               )}
             </p>
             
-            <p style={{ fontSize: '13px', color: '#8E978B', fontStyle: 'italic' }}>
+            <p style={{ fontSize: '13px', color: 'var(--sk-faint)', fontStyle: 'italic' }}>
               Yuk Berkarya dan Melayani ...
             </p>
           </div>
@@ -164,10 +164,10 @@ export default function DashboardPage() {
 
         <div className="card">
           <div style={{ marginBottom: 18 }}>
-            <h2 style={{ fontSize: '20px', fontWeight: 'bold', margin: 0, color: '#2B2B2B' }}>
+            <h2 style={{ fontSize: '20px', fontWeight: 'bold', margin: 0, color: 'var(--sk-text)' }}>
               Jadwal Acara
             </h2>
-            <p style={{ margin: '4px 0 0', fontSize: 13, color: '#5F6A5C' }}>
+            <p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--sk-muted)' }}>
               {canManageEvents
                 ? 'Klik acara untuk melihat detail, edit, atau hapus. Hanya jadwal divisi "Umum" yang tampil di halaman depan.'
                 : 'Klik tanggal atau acara untuk melihat detailnya.'}
@@ -261,11 +261,11 @@ export default function DashboardPage() {
             <h2 className="section-title">
               Administrasi <a href="#"><ExternalLink size={12} /> Detail</a>
             </h2>
-            <p style={{ fontSize: 14, color: '#5F6A5C' }}>
+            <p style={{ fontSize: 14, color: 'var(--sk-muted)' }}>
               Tidak ada tagihan atau administrasi tertunda.
             </p>
-            <p style={{ fontSize: 13, color: '#8E978B', marginTop: 8 }}>
-              Total jadwal organisasi: <b style={{ color: '#2B2B2B' }}>{events.length}</b>
+            <p style={{ fontSize: 13, color: 'var(--sk-faint)', marginTop: 8 }}>
+              Total jadwal organisasi: <b style={{ color: 'var(--sk-text)' }}>{events.length}</b>
             </p>
           </div>
         )}
@@ -289,7 +289,7 @@ export default function DashboardPage() {
         {role === 'member' && (
           <div className="card">
             <h2 className="section-title">Info Anggota</h2>
-            <p style={{ fontSize: 14, color: '#5F6A5C' }}>
+            <p style={{ fontSize: 14, color: 'var(--sk-muted)' }}>
               Senang bisa bertemu denganmu di sini. Jangan ragu untuk terus belajar dan berkembang!
             </p>
           </div>

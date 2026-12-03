@@ -5,18 +5,18 @@
    ============================================================ */
 :root {
   /* Disesuaikan dengan Brand Guideline Sekber (lihat app/index.css) */
-  --primary-blue: #13700A;
-  --bright-blue: #1C9A0C;
-  --dark-blue: #13700A;
-  --primary-yellow: #1C9A0C;          /* dulu kuning, sekarang Hijau Sekber */
+  --primary-blue: var(--sk-green-dark);
+  --bright-blue: var(--sk-green);
+  --dark-blue: var(--sk-green-dark);
+  --primary-yellow: var(--sk-green);          /* dulu kuning, sekarang Hijau Sekber */
   --yellow-glow: rgba(28, 154, 12, 0.18);
 
-  --bg-dark: #FFFFFF;
-  --glass-bg: #EAF6E7;
-  --glass-border: #DCEBD8;
+  --bg-dark: var(--sk-surface);
+  --glass-bg: var(--sk-surface-2);
+  --glass-border: var(--sk-line);
 
-  --text-light: #2B2B2B;
-  --text-dim: #5F6A5C;
+  --text-light: var(--sk-text);
+  --text-dim: var(--sk-muted);
 
   --topbar-height: 40px;
   --nav-height: 72px;
@@ -77,7 +77,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 55;
-  background: rgba(255, 255, 255, 0.96);
+  background: color-mix(in srgb, var(--sk-surface) 96%, transparent);
   border-bottom: 1px solid var(--sk-line);
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
@@ -143,7 +143,7 @@ a {
   font-size: 1.08rem;
   font-weight: 700;
   letter-spacing: 0.8px;
-  color: #2B2B2B;
+  color: var(--sk-text);
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -325,7 +325,7 @@ a {
   font-weight: 700;
   line-height: 1.12;
   margin: 0 0 24px;
-  color: #fff;
+  color: #FFFFFF;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
   letter-spacing: -1.2px;
 }
@@ -373,15 +373,15 @@ a {
 }
 
 .hero-cta.secondary {
-  background: rgba(255, 255, 255, 0.05);
-  color: #fff;
+  background: color-mix(in srgb, var(--sk-surface) 5%, transparent);
+  color: #FFFFFF;
   border: 2px solid rgba(255, 255, 255, 0.4);
   backdrop-filter: blur(8px);
 }
 
 .hero-cta.secondary:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: #fff;
+  background: color-mix(in srgb, var(--sk-surface) 15%, transparent);
+  border-color: var(--sk-surface);
   transform: translateY(-3px);
 }
 
@@ -400,7 +400,7 @@ a {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.4);
+  background-color: color-mix(in srgb, #FFFFFF 40%, transparent);
   border: none;
   padding: 0;
   cursor: pointer;
@@ -410,7 +410,7 @@ a {
 }
 
 .hero-dots .dot:hover {
-  background-color: rgba(255, 255, 255, 0.7);
+  background-color: color-mix(in srgb, #FFFFFF 70%, transparent);
 }
 
 .hero-dots .dot.active {
@@ -423,7 +423,7 @@ a {
    VALUES SECTION
    ============================================================ */
 .values-section {
-  background: var(--sk-green-light);
+  background: var(--sk-surface-2);
   padding: 60px 24px;
   border-top: 1px solid rgba(19, 112, 10, 0.015);
 }
@@ -469,7 +469,7 @@ a {
 
 .value-desc {
   font-size: 0.95rem;
-  color: #4A5568;
+  color: var(--sk-faint);
   line-height: 1.6;
   margin: 0;
 }
@@ -740,7 +740,7 @@ a {
    ============================================================ */
 .site-footer {
   position: relative;
-  background: var(--sk-green-light);
+  background: var(--sk-surface-2);
   border-top: 3px solid var(--sk-green);
   padding: 70px 24px 0;
   overflow: hidden;
@@ -789,10 +789,10 @@ a {
 }
 
 .footer-brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-.footer-brand-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: #2B2B2B; text-transform: uppercase; white-space: nowrap; }
+.footer-brand-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--sk-text); text-transform: uppercase; white-space: nowrap; }
 .footer-brand-sub { font-size: 0.62rem; font-weight: 600; color: var(--text-dim); letter-spacing: 1.4px; text-transform: uppercase; margin-top: 4px; white-space: nowrap; }
 
-.footer-tagline { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--sk-green-dark); margin: 0; line-height: 1.3; }
+.footer-tagline { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--sk-green-dark-text); margin: 0; line-height: 1.3; }
 .footer-desc { font-size: 0.85rem; color: var(--text-dim); line-height: 1.65; margin: 0; }
 
 .footer-social { display: flex; gap: 10px; margin-top: 4px; flex-wrap: wrap; }
@@ -800,7 +800,7 @@ a {
 .social-btn svg { width: 18px; height: 18px; }
 .social-btn:hover { background: var(--sk-green-dark); border-color: var(--sk-green-dark); color: #FFFFFF; transform: translateY(-3px); }
 
-.footer-heading { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: #2B2B2B; margin: 0 0 20px; padding-bottom: 12px; position: relative; }
+.footer-heading { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--sk-text); margin: 0 0 20px; padding-bottom: 12px; position: relative; }
 .footer-heading::after { content: ''; position: absolute; bottom: 0; left: 0; width: 34px; height: 2px; background: var(--primary-yellow); }
 
 .footer-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 11px; }
@@ -925,7 +925,7 @@ a {
     top: var(--nav-height);
     left: 0;
     width: 100%;
-    background: rgba(255, 255, 255, 0.98);
+    background: color-mix(in srgb, var(--sk-surface) 98%, transparent);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid rgba(28, 154, 12, 0.18);
@@ -995,7 +995,7 @@ a {
 }
 
 .agenda-wrap {
-  background: var(--sk-white);
+  background: var(--sk-surface);
   border: 1px solid var(--glass-border);
   border-radius: 22px;
   padding: 22px;
@@ -1004,4 +1004,20 @@ a {
 
 @media (max-width: 640px) {
   .agenda-wrap { padding: 12px; border-radius: 16px; }
+}
+
+/* ============================================================
+   MODE GELAP & PASANG APLIKASI (navbar)
+   ============================================================ */
+.nav-actions { align-items: center; }
+.navbar .nav-theme { display: none; }
+.mobile-install { width: 100%; height: 46px; margin-top: 6px; }
+
+@media (max-width: 1180px) {
+  .nav-actions .sk-install-btn { padding: 0; width: 40px; }
+  .nav-actions .sk-install-btn span { display: none; }
+}
+
+@media (max-width: 768px) {
+  .navbar .nav-theme { display: inline-flex; margin-left: auto; }
 }

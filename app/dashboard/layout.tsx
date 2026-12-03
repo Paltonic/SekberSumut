@@ -12,6 +12,8 @@ import {
 import { signOut } from 'firebase/auth';
 import { auth } from '../../lib/firebase'; // Pastikan path ini benar
 import './layout.css';
+import ThemeToggle from '../components/app/ThemeToggle';
+import InstallAppButton from '../components/app/InstallAppButton';
 import logoPMBE from '../assets/logo_pmbe.png';
 import logoIMG from '../assets/sekber_logo.png';
 
@@ -362,11 +364,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </div>
           </div>
           <div className="topbar-right">
+            <InstallAppButton variant="icon" />
+            <ThemeToggle />
             <button className="icon-btn"><Bell size={20} /></button>
             <button className="icon-btn"><MessageCircle size={20} /></button>
             <div className="profile-dropdown-container">
               <div className="user-profile-btn" onClick={() => setIsProfileOpen(v => !v)}>
-                <User size={18} style={{ color: '#1C9A0C' }} />
+                <User size={18} style={{ color: 'var(--sk-green-text)' }} />
                 <span>{username || 'User'}</span>
                 <ChevronDown size={16} className={`profile-chevron ${isProfileOpen ? 'rotated' : ''}`} />
               </div>
@@ -457,10 +461,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             {/* Loading Overlay */}
             {isLoading && (
               <div style={{
-                position: 'fixed', inset: 0, background: '#FFFFFF',
+                position: 'fixed', inset: 0, background: 'var(--sk-surface)',
                 zIndex: 9999, display: 'flex', flexDirection: 'column',
                 alignItems: 'center', justifyContent: 'center', gap: '16px',
-                color: '#2B2B2B'
+                color: 'var(--sk-text)'
               }}>
                 <div className="spinner"></div>
                 <p>Memuat data...</p>

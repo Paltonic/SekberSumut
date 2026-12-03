@@ -4,8 +4,8 @@
   display: flex;
   min-height: 100vh;
   font-family: var(--font-sans);
-  background-color: var(--sk-white);
-  color: var(--sk-charcoal);
+  background-color: var(--sk-surface);
+  color: var(--sk-text);
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -81,14 +81,14 @@
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  background-color: var(--sk-white);
+  background-color: var(--sk-surface);
 }
 
 .login-card {
   width: 100%;
   max-width: 420px;
   /* Warna kartu dibuat sedikit lebih terang dari background agar menonjol */
-  background: var(--sk-white);
+  background: var(--sk-surface);
   border-radius: 1rem;
   padding: 2.5rem;
   box-shadow: 0 10px 30px rgba(19, 112, 10, 0.12);
@@ -123,13 +123,13 @@
 .login-header h2 {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #2B2B2B;
+  color: var(--sk-text);
   margin: 0;
 }
 
 .login-header p {
   font-size: 0.875rem;
-  color: #5F6A5C;
+  color: var(--sk-muted);
   margin-top: 0.25rem;
 }
 
@@ -141,7 +141,7 @@
   display: block;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #2B2B2B;
+  color: var(--sk-text);
   margin-bottom: 0.5rem;
 }
 
@@ -154,7 +154,7 @@
 .input-icon {
   position: absolute;
   left: 0.75rem;
-  color: #8E978B;
+  color: var(--sk-faint);
   pointer-events: none;
 }
 
@@ -162,21 +162,21 @@
   width: 100%;
   padding: 0.75rem 1rem 0.75rem 2.5rem;
   /* Warna input lebih gelap dari kartu */
-  background-color: var(--sk-white);
+  background-color: var(--sk-surface);
   border: 1px solid var(--sk-line-strong);
   border-radius: 0.5rem;
-  color: #2B2B2B;
+  color: var(--sk-text);
   font-size: 0.95rem;
   transition: all 0.2s;
   outline: none;
 }
 
 .input-field::placeholder {
-  color: #8E978B;
+  color: var(--sk-faint);
 }
 
 .input-field:focus {
-  border-color: #1C9A0C;
+  border-color: var(--sk-green);
   box-shadow: 0 0 0 3px rgba(28, 154, 12, 0.15);
 }
 
@@ -185,7 +185,7 @@
   right: 0.75rem;
   background: none;
   border: none;
-  color: #8E978B;
+  color: var(--sk-faint);
   cursor: pointer;
   padding: 0;
   display: flex;
@@ -195,13 +195,13 @@
 }
 
 .password-toggle:hover {
-  color: #1C9A0C;
+  color: var(--sk-green-text);
 }
 
 .login-btn {
   width: 100%;
   padding: 0.85rem;
-  background-color: #1C9A0C;
+  background-color: var(--sk-green);
   color: #FFFFFF;
   font-weight: 700;
   border: none;
@@ -215,11 +215,11 @@
 }
 
 .login-btn:hover {
-  background-color: #13700A;
+  background-color: var(--sk-green-dark);
 }
 
 .login-btn:disabled {
-  background-color: #C4DDBE;
+  background-color: var(--sk-line-strong);
   color: #FFFFFF;
   cursor: not-allowed;
 }
@@ -230,7 +230,7 @@
 }
 
 .login-footer a {
-  color: #5F6A5C;
+  color: var(--sk-muted);
   text-decoration: none;
   font-size: 0.875rem;
   font-weight: 500;
@@ -238,7 +238,7 @@
 }
 
 .login-footer a:hover {
-  color: #1C9A0C;
+  color: var(--sk-green-text);
 }
 
 /* ================= RESPONSIVE ================= */
@@ -255,9 +255,11 @@
 
 /* Ganti class .error-message yang lama dengan ini */
 .error-message {
-  color: #D93025; /* Warna merah terang */
+  color: var(--sk-danger); /* Warna merah terang */
   font-size: 0.875rem;
   text-align: center;
   margin-top: 1rem; /* Jarak di bawah tombol Masuk */
   font-weight: 500;
 }
+/* Tombol mode gelap di pojok kanan atas */
+.login-theme { position: fixed; top: 16px; right: 16px; z-index: 20; }

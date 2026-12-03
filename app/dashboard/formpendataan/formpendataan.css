@@ -1,16 +1,16 @@
 /* app/dashboard/formpendataan/formpendataan.css */
 
 .pd-page {
-  --good: #1C9A0C;
-  --notexist: #D93025;
-  --primary: #1C9A0C;
+  --good: var(--sk-green);
+  --notexist: var(--sk-danger);
+  --primary: var(--sk-green);
 
   background-color: transparent; 
   min-height: 100vh;
   max-width: 1280px;
   margin: 0 auto;
   padding: 0; 
-  color: #2B2B2B;
+  color: var(--sk-text);
   font-family: var(--font-sans);
   padding-bottom: 40px; 
   transition: padding-bottom 0.3s ease;
@@ -20,8 +20,8 @@
 
 /* HEADER */
 .pd-pageHeader {
-  background: #FFFFFF;
-  border: 1px solid #DCEBD8;
+  background: var(--sk-surface);
+  border: 1px solid var(--sk-line);
   border-radius: 12px;
   padding: 24px;
   margin-bottom: 24px;
@@ -33,39 +33,39 @@
 /* STEP INDICATOR */
 .pd-steps { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 10px; margin-bottom: 20px; scrollbar-width: thin; }
 .pd-steps::-webkit-scrollbar { height: 4px; }
-.pd-steps::-webkit-scrollbar-thumb { background: #EAF6E7; border-radius: 4px; }
+.pd-steps::-webkit-scrollbar-thumb { background: var(--sk-surface-2); border-radius: 4px; }
 .pd-step {
   flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 12px 6px 6px; border: 1px solid #DCEBD8; background: #FFFFFF; color: #5F6A5C;
+  padding: 6px 12px 6px 6px; border: 1px solid var(--sk-line); background: var(--sk-surface); color: var(--sk-muted);
   font-size: 12px; font-weight: 600; border-radius: 999px; cursor: pointer; transition: all 0.2s; white-space: nowrap;
 }
-.pd-step:hover { border-color: #C4DDBE; color: #2B2B2B; }
+.pd-step:hover { border-color: var(--sk-line-strong); color: var(--sk-text); }
 .pd-step.active { border-color: var(--primary); color: var(--primary); background: rgba(28, 154, 12, 0.1); box-shadow: 0 0 0 2px rgba(28, 154, 12, 0.15); }
 .pd-step.done { border-color: rgba(28, 154, 12, 0.4); color: var(--good); }
 .pd-step.done.active { border-color: var(--primary); color: var(--primary); }
-.pd-stepNo { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 999px; background: #EAF6E7; font-size: 11px; font-weight: 800; color: #5F6A5C; }
+.pd-stepNo { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 999px; background: var(--sk-surface-2); font-size: 11px; font-weight: 800; color: var(--sk-muted); }
 .pd-step.active .pd-stepNo { background: rgba(28, 154, 12, 0.2); color: var(--primary); }
 .pd-step.done .pd-stepNo { background: rgba(28, 154, 12, 0.2); color: var(--good); }
 
 /* GROUP / SECTION */
 .pd-group { margin-bottom: 32px; }
-.pd-groupTitle { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid #DCEBD8; font-size: 18px; font-weight: 700; color: #2B2B2B; }
-.pd-contact { background: rgba(28, 154, 12, 0.1); border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 13px; color: #5F6A5C; margin-bottom: 20px; white-space: pre-line; }
+.pd-groupTitle { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--sk-line); font-size: 18px; font-weight: 700; color: var(--sk-text); }
+.pd-contact { background: rgba(28, 154, 12, 0.1); border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 13px; color: var(--sk-muted); margin-bottom: 20px; white-space: pre-line; }
 
 /* CARD & FORM FIELDS */
-.pd-card { background: #FFFFFF; border: 1px solid #DCEBD8; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 24px; box-shadow: 0 4px 20px rgba(19, 112, 10, 0.06); }
+.pd-card { background: var(--sk-surface); border: 1px solid var(--sk-line); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 24px; box-shadow: 0 4px 20px rgba(19, 112, 10, 0.06); }
 .pd-field { display: flex; flex-direction: column; gap: 8px; }
-.pd-field label { font-size: 14px; font-weight: 600; color: #2B2B2B; }
+.pd-field label { font-size: 14px; font-weight: 600; color: var(--sk-text); }
 .pd-field label span.req { color: var(--notexist); margin-left: 4px; }
-.pd-help { font-size: 12px; color: #5F6A5C; line-height: 1.6; white-space: pre-line; margin: 0; }
+.pd-help { font-size: 12px; color: var(--sk-muted); line-height: 1.6; white-space: pre-line; margin: 0; }
 .pd-help a { color: var(--primary); text-decoration: underline; word-break: break-all; }
 
 /* INPUTS & TEXTAREA & SELECT */
 .pd-field input, .pd-field textarea, .pd-select {
-  width: 100%; padding: 12px 16px; border-radius: 8px; border: 1px solid #C4DDBE; background: #FFFFFF; color: #2B2B2B;
+  width: 100%; padding: 12px 16px; border-radius: 8px; border: 1px solid var(--sk-line-strong); background: var(--sk-surface); color: var(--sk-text);
   font-size: 14px; font-weight: 500; outline: none; transition: border-color 0.2s, box-shadow 0.2s; font-family: inherit;
 }
-.pd-field input::placeholder, .pd-field textarea::placeholder { color: #8E978B; }
+.pd-field input::placeholder, .pd-field textarea::placeholder { color: var(--sk-faint); }
 .pd-field input:focus, .pd-field textarea:focus, .pd-select:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(28, 154, 12, 0.2); }
 .pd-field textarea { resize: vertical; min-height: 80px; }
 
@@ -81,20 +81,20 @@
   padding-right: 40px;
   cursor: pointer;
 }
-.pd-select:invalid { color: #8E978B; }
-.pd-select option { background: #FFFFFF; color: #2B2B2B; }
+.pd-select:invalid { color: var(--sk-faint); }
+.pd-select option { background: var(--sk-surface); color: var(--sk-text); }
 
 /* FILE INPUT CUSTOM */
-.pd-fileWrapper { position: relative; border: 1px dashed #C4DDBE; border-radius: 8px; padding: 24px; text-align: center; background: #FFFFFF; transition: all 0.2s; cursor: pointer; }
+.pd-fileWrapper { position: relative; border: 1px dashed var(--sk-line-strong); border-radius: 8px; padding: 24px; text-align: center; background: var(--sk-surface); transition: all 0.2s; cursor: pointer; }
 .pd-fileWrapper:hover { border-color: var(--primary); background: rgba(28, 154, 12, 0.05); }
 .pd-fileWrapper input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.pd-fileIcon { font-size: 24px; margin-bottom: 8px; display: block; color: #5F6A5C; }
-.pd-fileText { font-size: 13px; font-weight: 600; color: #2B2B2B; }
+.pd-fileIcon { font-size: 24px; margin-bottom: 8px; display: block; color: var(--sk-muted); }
+.pd-fileText { font-size: 13px; font-weight: 600; color: var(--sk-text); }
 .pd-fileName { font-size: 12px; color: var(--good); margin-top: 8px; font-weight: 700; word-break: break-all; }
 
 /* NAV BUTTONS */
-.pd-groupNav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding: 16px; background: #FFFFFF; border: 1px solid #DCEBD8; border-radius: 12px; }
-.pd-btn { border: 1px solid #C4DDBE; background: #FFFFFF; color: #2B2B2B; font-size: 13px; font-weight: 600; padding: 10px 20px; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+.pd-groupNav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding: 16px; background: var(--sk-surface); border: 1px solid var(--sk-line); border-radius: 12px; }
+.pd-btn { border: 1px solid var(--sk-line-strong); background: var(--sk-surface); color: var(--sk-text); font-size: 13px; font-weight: 600; padding: 10px 20px; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
 .pd-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
 .pd-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 .pd-btnPrimary { background: rgba(28, 154, 12, 0.15); border-color: rgba(28, 154, 12, 0.4); color: var(--primary); }
@@ -102,16 +102,16 @@
 
 /* MODAL */
 .pd-modalOverlay { position: fixed; inset: 0; background: rgba(43, 43, 43, 0.45); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 20px; animation: pdFadeIn 0.2s ease-out; }
-.pd-modal { background: #FFFFFF; border: 1px solid #DCEBD8; border-radius: 16px; width: 100%; max-width: 600px; box-shadow: 0 10px 40px rgba(19, 112, 10, 0.15); display: flex; flex-direction: column; animation: pdSlideUp 0.3s ease-out; max-height: 90vh; }
-.pd-modalHeader { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid #DCEBD8; }
-.pd-modalTitle { margin: 0; font-size: 18px; font-weight: 700; color: #2B2B2B; }
-.pd-modalClose { background: transparent; border: none; color: #5F6A5C; font-size: 20px; cursor: pointer; transition: color 0.2s; }
+.pd-modal { background: var(--sk-surface); border: 1px solid var(--sk-line); border-radius: 16px; width: 100%; max-width: 600px; box-shadow: 0 10px 40px rgba(19, 112, 10, 0.15); display: flex; flex-direction: column; animation: pdSlideUp 0.3s ease-out; max-height: 90vh; }
+.pd-modalHeader { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--sk-line); }
+.pd-modalTitle { margin: 0; font-size: 18px; font-weight: 700; color: var(--sk-text); }
+.pd-modalClose { background: transparent; border: none; color: var(--sk-muted); font-size: 20px; cursor: pointer; transition: color 0.2s; }
 .pd-modalClose:hover { color: var(--notexist); }
 .pd-modalBody { padding: 24px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; }
-.pd-modalFooter { padding: 16px 24px; border-top: 1px solid #DCEBD8; display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;}
+.pd-modalFooter { padding: 16px 24px; border-top: 1px solid var(--sk-line); display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;}
 
-.pd-alertSuccess { background: rgba(28, 154, 12, 0.15); color: #1C9A0C; border: 1px solid rgba(28, 154, 12, 0.3); }
-.pd-alertError { background: rgba(217, 48, 37, 0.15); color: #D93025; border: 1px solid rgba(217, 48, 37, 0.3); }
+.pd-alertSuccess { background: rgba(28, 154, 12, 0.15); color: var(--sk-green-text); border: 1px solid rgba(28, 154, 12, 0.3); }
+.pd-alertError { background: rgba(217, 48, 37, 0.15); color: var(--sk-danger); border: 1px solid rgba(217, 48, 37, 0.3); }
 
 @keyframes pdFadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes pdSlideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
@@ -138,9 +138,9 @@
   width: 100% !important;
   padding: 10px 14px !important;
   border-radius: 8px !important;
-  border: 1px solid #C4DDBE !important;
-  background: #FFFFFF !important;
-  color: #2B2B2B !important;
+  border: 1px solid var(--sk-line-strong) !important;
+  background: var(--sk-surface) !important;
+  color: var(--sk-text) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   outline: none !important;
@@ -149,7 +149,7 @@
 }
 
 .psp-custom-datepicker:focus {
-  border-color: #1C9A0C !important;
+  border-color: var(--sk-green) !important;
   box-shadow: 0 0 0 2px rgba(28, 154, 12, 0.2) !important;
 }
 
@@ -160,8 +160,8 @@
 
 /* Container Kalender Pop-up */
 .react-datepicker {
-  background-color: #FFFFFF !important;
-  border: 1px solid #C4DDBE !important;
+  background-color: var(--sk-surface) !important;
+  border: 1px solid var(--sk-line-strong) !important;
   border-radius: 12px !important;
   box-shadow: 0 10px 30px rgba(19, 112, 10, 0.15) !important;
   font-family: var(--font-sans)!important;
@@ -169,54 +169,54 @@
 }
 
 .react-datepicker__header {
-  background-color: #FFFFFF !important;
-  border-bottom: 1px solid #DCEBD8 !important;
+  background-color: var(--sk-surface) !important;
+  border-bottom: 1px solid var(--sk-line) !important;
   padding-top: 12px !important;
 }
 
 .react-datepicker__current-month {
-  color: #1C9A0C !important;
+  color: var(--sk-green-text) !important;
   font-weight: 700 !important;
   font-size: 14px !important;
 }
 
 .react-datepicker__day-name {
-  color: #5F6A5C !important;
+  color: var(--sk-muted) !important;
   font-weight: 600 !important;
 }
 
 .react-datepicker__day {
-  color: #2B2B2B !important;
+  color: var(--sk-text) !important;
   border-radius: 8px !important;
   transition: all 0.2s !important;
 }
 
 .react-datepicker__day:hover {
-  background-color: #EAF6E7 !important;
+  background-color: var(--sk-surface-2) !important;
 }
 
 .react-datepicker__day--selected,
 .react-datepicker__day--keyboard-selected {
-  background-color: #1C9A0C !important;
+  background-color: var(--sk-green) !important;
   color: #FFFFFF !important;
   font-weight: 800 !important;
 }
 
 .react-datepicker__day--outside-month {
-  color: #8E978B !important;
+  color: var(--sk-faint) !important;
 }
 
 /* Panah Navigasi */
 .react-datepicker__navigation-icon::before {
-  border-color: #1C9A0C !important;
+  border-color: var(--sk-green) !important;
 }
 
 .react-datepicker__navigation:hover *::before {
-  border-color: #13700A !important;
+  border-color: var(--sk-green-dark) !important;
 }
 
 /* Warna teks hari ini */
 .react-datepicker__day--today {
-  color: #1C9A0C !important;
+  color: var(--sk-green-text) !important;
   font-weight: bold !important;
 }

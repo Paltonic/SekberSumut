@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1C9A0C" />
+  <title>Sedang offline — Sekber PMVBI</title>
+  <style>
+    :root { --bg:#FFFFFF; --card:#EAF6E7; --text:#2B2B2B; --muted:#5F6A5C; --green:#1C9A0C; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#1F231E; --card:#273725; --text:#F1F5F0; --muted:#B7C2B4; } }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+      background:var(--bg); color:var(--text); font-family: Poppins, Arial, Helvetica, sans-serif; }
+    .card { max-width:420px; width:100%; text-align:center; background:var(--card); border-radius:20px; padding:36px 28px; }
+    img { width:96px; height:96px; object-fit:contain; margin:0 auto 18px; display:block; }
+    h1 { margin:0 0 8px; font-size:22px; }
+    p { margin:0 0 24px; color:var(--muted); line-height:1.6; font-size:15px; }
+    button { height:48px; padding:0 26px; border-radius:999px; border:0; background:var(--green); color:#FFFFFF;
+      font:600 15px Poppins, Arial, sans-serif; cursor:pointer; }
+    small { display:block; margin-top:22px; color:var(--muted); font-size:12.5px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="/sekber_logo.png" alt="Logo Sekber PMVBI" />
+    <h1>Kamu sedang offline</h1>
+    <p>Periksa koneksi internet, lalu coba lagi. Halaman yang pernah dibuka tetap bisa dilihat tanpa internet.</p>
+    <button onclick="location.reload()">Coba lagi</button>
+    <small>Sekber PMVBI (Pemuda Buddhayana) Provinsi Sumatera Utara</small>
+  </div>
+</body>
+</html>

@@ -1,11 +1,11 @@
 /* app/dashboard/formpsp/formpsp.css */
 
 .psp-page {
-  --good: #1C9A0C;
+  --good: var(--sk-green);
   --good-bg: rgba(28, 154, 12, 0.1);
-  --notgood: #E8A100;
+  --notgood: var(--sk-warning);
   --notgood-bg: rgba(232, 161, 0, 0.1);
-  --notexist: #D93025;
+  --notexist: var(--sk-danger);
   --notexist-bg: rgba(217, 48, 37, 0.1);
 
   background-color: transparent; 
@@ -15,7 +15,7 @@
   margin: 0 auto;
   padding: 0; 
   
-  color: #2B2B2B;
+  color: var(--sk-text);
   font-family: var(--font-sans);
   
   /* Padding default saat dock belum muncul */
@@ -38,9 +38,9 @@
   grid-template-columns: 1.4fr 1fr;
   gap: 24px;
   align-items: center;
-  background: #FFFFFF;
-  border: 1px solid #DCEBD8;
-  color: #2B2B2B;
+  background: var(--sk-surface);
+  border: 1px solid var(--sk-line);
+  color: var(--sk-text);
   border-radius: 12px;
   padding: 24px;
   margin-bottom: 24px;
@@ -53,7 +53,7 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   font-weight: 700;
-  color: #1C9A0C; 
+  color: var(--sk-green-text); 
 }
 
 .psp-title {
@@ -73,25 +73,25 @@
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #5F6A5C; 
+  color: var(--sk-muted); 
 }
 
 .psp-field input {
   width: 100%;
   padding: 10px 14px;
   border-radius: 8px;
-  border: 1px solid #C4DDBE;
-  background: #FFFFFF;
-  color: #2B2B2B;
+  border: 1px solid var(--sk-line-strong);
+  background: var(--sk-surface);
+  color: var(--sk-text);
   font-size: 13px;
   font-weight: 500;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.psp-field input::placeholder { color: #8E978B; }
+.psp-field input::placeholder { color: var(--sk-faint); }
 .psp-field input:focus { 
-  border-color: #1C9A0C; 
+  border-color: var(--sk-green); 
   box-shadow: 0 0 0 2px rgba(28, 154, 12, 0.2);
 }
 
@@ -105,8 +105,8 @@
   margin-bottom: 24px;
 }
 
-.psp-toolbarText { margin: 0; font-size: 14px; color: #5F6A5C; }
-.psp-toolbarText strong { color: #1C9A0C; font-size: 16px; }
+.psp-toolbarText { margin: 0; font-size: 14px; color: var(--sk-muted); }
+.psp-toolbarText strong { color: var(--sk-green-text); font-size: 16px; }
 
 .psp-toolbarActions {
   display: flex;
@@ -116,9 +116,9 @@
 }
 
 .psp-resetBtn {
-  border: 1px solid #C4DDBE;
-  background: #FFFFFF;
-  color: #D93025;
+  border: 1px solid var(--sk-line-strong);
+  background: var(--sk-surface);
+  color: var(--sk-danger);
   font-size: 13px;
   font-weight: 600;
   padding: 8px 16px;
@@ -128,7 +128,7 @@
 }
 .psp-resetBtn:hover { 
   background: rgba(217, 48, 37, 0.1); 
-  border-color: #D93025; 
+  border-color: var(--sk-danger); 
 }
 
 /* ============================== PAGER ============================== */
@@ -139,9 +139,9 @@
 }
 
 .psp-pagerBtn {
-  border: 1px solid #C4DDBE;
-  background: #FFFFFF;
-  color: #2B2B2B;
+  border: 1px solid var(--sk-line-strong);
+  background: var(--sk-surface);
+  color: var(--sk-text);
   font-size: 13px;
   font-weight: 600;
   padding: 8px 14px;
@@ -150,8 +150,8 @@
   transition: all 0.2s;
 }
 .psp-pagerBtn:hover:not(:disabled) {
-  border-color: #1C9A0C;
-  color: #1C9A0C;
+  border-color: var(--sk-green);
+  color: var(--sk-green-text);
 }
 .psp-pagerBtn:disabled {
   opacity: 0.35;
@@ -161,20 +161,20 @@
 .psp-pagerBtnPrimary {
   background: rgba(28, 154, 12, 0.15);
   border-color: rgba(28, 154, 12, 0.4);
-  color: #1C9A0C;
+  color: var(--sk-green-text);
 }
 .psp-pagerBtnPrimary:hover:not(:disabled) {
   background: rgba(28, 154, 12, 0.25);
-  border-color: #1C9A0C;
+  border-color: var(--sk-green);
 }
 
 .psp-pagerInfo {
   font-size: 13px;
-  color: #5F6A5C;
+  color: var(--sk-muted);
   padding: 0 8px;
   white-space: nowrap;
 }
-.psp-pagerInfo b { color: #1C9A0C; }
+.psp-pagerInfo b { color: var(--sk-green-text); }
 
 /* ============================== FIX DROPDOWN (SELECT) ============================== */
 
@@ -184,9 +184,9 @@
   width: 100% !important;
   padding: 10px 14px !important;
   border-radius: 8px !important;
-  border: 1px solid #C4DDBE !important;
-  background-color: #FFFFFF !important; /* Paksa background gelap */
-  color: #2B2B2B !important;            /* Paksa teks putih */
+  border: 1px solid var(--sk-line-strong) !important;
+  background-color: var(--sk-surface) !important; /* Paksa background gelap */
+  color: var(--sk-text) !important;            /* Paksa teks putih */
   font-size: 13px !important;
   font-weight: 500 !important;
   outline: none !important;
@@ -209,21 +209,21 @@
 /* Efek saat dropdown diklik */
 .psp-field select:focus, 
 .psp-select:focus {
-  border-color: #1C9A0C !important;
+  border-color: var(--sk-green) !important;
   box-shadow: 0 0 0 2px rgba(28, 154, 12, 0.2) !important;
 }
 
 /* Warna teks placeholder sebelum dipilih */
 .psp-field select:invalid,
 .psp-select:invalid {
-  color: #8E978B !important; 
+  color: var(--sk-faint) !important; 
 }
 
 /* Warna background saat daftar pilihan (option) dibuka */
 .psp-field select option,
 .psp-select option {
-  background-color: #FFFFFF !important;
-  color: #2B2B2B !important;
+  background-color: var(--sk-surface) !important;
+  color: var(--sk-text) !important;
 }
 
 /* ============================== STEP INDICATOR ============================== */
@@ -236,7 +236,7 @@
   scrollbar-width: thin;
 }
 .psp-steps::-webkit-scrollbar { height: 4px; }
-.psp-steps::-webkit-scrollbar-thumb { background: #EAF6E7; border-radius: 4px; }
+.psp-steps::-webkit-scrollbar-thumb { background: var(--sk-surface-2); border-radius: 4px; }
 
 .psp-step {
   flex: 0 0 auto;
@@ -244,9 +244,9 @@
   align-items: center;
   gap: 6px;
   padding: 6px 12px 6px 6px;
-  border: 1px solid #DCEBD8;
-  background: #FFFFFF;
-  color: #5F6A5C;
+  border: 1px solid var(--sk-line);
+  background: var(--sk-surface);
+  color: var(--sk-muted);
   font-size: 12px;
   font-weight: 600;
   border-radius: 999px;
@@ -254,32 +254,32 @@
   transition: all 0.2s;
   white-space: nowrap;
 }
-.psp-step:hover { border-color: #C4DDBE; color: #2B2B2B; }
+.psp-step:hover { border-color: var(--sk-line-strong); color: var(--sk-text); }
 .psp-step.active {
-  border-color: #1C9A0C;
-  color: #1C9A0C;
+  border-color: var(--sk-green);
+  color: var(--sk-green-text);
   background: rgba(28, 154, 12, 0.1);
   box-shadow: 0 0 0 2px rgba(28, 154, 12, 0.15);
 }
-.psp-step.done { border-color: rgba(28, 154, 12, 0.4); color: #1C9A0C; }
-.psp-step.done.active { border-color: #1C9A0C; color: #1C9A0C; }
+.psp-step.done { border-color: rgba(28, 154, 12, 0.4); color: var(--sk-green-text); }
+.psp-step.done.active { border-color: var(--sk-green); color: var(--sk-green-text); }
 
 .psp-stepNo {
   width: 22px; height: 22px;
   display: grid; place-items: center;
   border-radius: 999px;
-  background: #EAF6E7;
+  background: var(--sk-surface-2);
   font-size: 11px;
   font-weight: 800;
-  color: #5F6A5C;
+  color: var(--sk-muted);
 }
 .psp-step.active .psp-stepNo {
   background: rgba(28, 154, 12, 0.2);
-  color: #1C9A0C;
+  color: var(--sk-green-text);
 }
 .psp-step.done .psp-stepNo {
   background: rgba(28, 154, 12, 0.2);
-  color: #1C9A0C;
+  color: var(--sk-green-text);
 }
 
 .psp-stepLabel {
@@ -299,15 +299,15 @@
   flex-wrap: wrap;
   margin: 0 0 16px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #DCEBD8;
+  border-bottom: 1px solid var(--sk-line);
   font-size: 16px;
   font-weight: 700;
-  color: #2B2B2B;
+  color: var(--sk-text);
 }
 
 .psp-komponen {
   background: rgba(28, 154, 12, 0.1);
-  color: #1C9A0C;
+  color: var(--sk-green-text);
   padding: 4px 12px;
   border-radius: 6px;
   font-size: 11px;
@@ -316,7 +316,7 @@
   border: 1px solid rgba(28, 154, 12, 0.2);
 }
 
-.psp-groupSep { color: #8E978B; }
+.psp-groupSep { color: var(--sk-faint); }
 .psp-cards { display: grid; gap: 16px; }
 
 /* Badge Selesai per grup */
@@ -333,9 +333,9 @@
 
 /* ============================== CARD ============================== */
 .psp-card {
-  background: #FFFFFF;
-  border: 1px solid #DCEBD8;
-  border-left: 4px solid #C4DDBE; 
+  background: var(--sk-surface);
+  border: 1px solid var(--sk-line);
+  border-left: 4px solid var(--sk-line-strong); 
   border-radius: 12px;
   padding: 20px;
   display: grid;
@@ -355,20 +355,20 @@
   width: 32px; height: 32px;
   display: grid; place-items: center;
   border-radius: 8px;
-  background: #EAF6E7; 
-  color: #1C9A0C;
+  background: var(--sk-surface-2); 
+  color: var(--sk-green-text);
   font-size: 14px; font-weight: 800;
 }
 
-.psp-cardTitle { margin: 0; font-size: 16px; font-weight: 700; color: #2B2B2B; }
+.psp-cardTitle { margin: 0; font-size: 16px; font-weight: 700; color: var(--sk-text); }
 
 .psp-pointChip {
   margin-left: auto;
   font-size: 12px; font-weight: 700;
   padding: 4px 12px; border-radius: 999px;
-  background: #EAF6E7; color: #5F6A5C;
+  background: var(--sk-surface-2); color: var(--sk-muted);
 }
-.psp-pointChipActive { background: rgba(28, 154, 12, 0.15); color: #1C9A0C; }
+.psp-pointChipActive { background: rgba(28, 154, 12, 0.15); color: var(--sk-green-text); }
 
 /* ============================== PERTANYAAN / INDIKATOR ============================== */
 .psp-indikator { 
@@ -376,7 +376,7 @@
   font-size: 16px; 
   font-weight: 600; 
   line-height: 1.5; 
-  color: #2B2B2B; 
+  color: var(--sk-text); 
   white-space: pre-line; 
 }
 
@@ -395,17 +395,17 @@
   align-items: flex-start; 
   gap: 16px; 
   font-size: 13px; 
-  color: #5F6A5C; 
-  background: #FFFFFF; 
-  border: 1px solid #C4DDBE; 
+  color: var(--sk-muted); 
+  background: var(--sk-surface); 
+  border: 1px solid var(--sk-line-strong); 
   padding: 12px 16px; 
   border-radius: 8px; 
   transition: border-color 0.2s, background 0.2s;
 }
 
 .psp-kondisi li:hover {
-  border-color: #C4DDBE; 
-  background: #FFFFFF;
+  border-color: var(--sk-line-strong); 
+  background: var(--sk-surface);
 }
 
 .psp-badge { 
@@ -425,8 +425,8 @@
 
 .psp-penjelasan { 
   margin: 0; padding: 12px 16px; font-size: 13px; line-height: 1.5;
-  color: #5F6A5C; background: #FFFFFF; 
-  border-left: 3px solid #C4DDBE; border-radius: 0 8px 8px 0; 
+  color: var(--sk-muted); background: var(--sk-surface); 
+  border-left: 3px solid var(--sk-line-strong); border-radius: 0 8px 8px 0; 
   white-space: pre-line; 
 }
 
@@ -436,15 +436,15 @@
 .psp-option {
   position: relative;
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 10px 16px; border: 1px solid #C4DDBE; border-radius: 8px;
-  background: #FFFFFF; font-size: 13px; font-weight: 600; color: #5F6A5C;
+  padding: 10px 16px; border: 1px solid var(--sk-line-strong); border-radius: 8px;
+  background: var(--sk-surface); font-size: 13px; font-weight: 600; color: var(--sk-muted);
   cursor: pointer; transition: all 0.2s;
 }
-.psp-option:hover { border-color: #C4DDBE; color: #2B2B2B; }
+.psp-option:hover { border-color: var(--sk-line-strong); color: var(--sk-text); }
 .psp-option input { position: absolute; opacity: 0; }
 
-.psp-optionDot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #C4DDBE; transition: all 0.2s; }
-.psp-option[data-active="true"] .psp-optionDot { border-color: currentColor; background: currentColor; box-shadow: inset 0 0 0 3px #FFFFFF; }
+.psp-optionDot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--sk-line-strong); transition: all 0.2s; }
+.psp-option[data-active="true"] .psp-optionDot { border-color: currentColor; background: currentColor; box-shadow: inset 0 0 0 3px var(--sk-surface); }
 
 .psp-optionGood[data-active="true"] { border-color: var(--good); background: var(--good-bg); color: var(--good); }
 .psp-optionNotGood[data-active="true"] { border-color: var(--notgood); background: var(--notgood-bg); color: var(--notgood); }
@@ -452,7 +452,7 @@
 
 .psp-clearBtn { 
   margin-left: auto; border: none; background: transparent; 
-  color: #8E978B; font-size: 12px; font-weight: 600; 
+  color: var(--sk-faint); font-size: 12px; font-weight: 600; 
   cursor: pointer; text-decoration: underline; transition: color 0.2s;
 }
 .psp-clearBtn:hover:not(:disabled) { color: var(--notexist); }
@@ -460,12 +460,12 @@
 
 /* ============================== KETERANGAN ============================== */
 .psp-note { 
-  width: 100%; padding: 12px 16px; border: 1px solid #C4DDBE; 
-  border-radius: 8px; font-size: 13px; background: #FFFFFF; 
-  color: #2B2B2B; outline: none; transition: border-color 0.2s;
+  width: 100%; padding: 12px 16px; border: 1px solid var(--sk-line-strong); 
+  border-radius: 8px; font-size: 13px; background: var(--sk-surface); 
+  color: var(--sk-text); outline: none; transition: border-color 0.2s;
 }
-.psp-note::placeholder { color: #8E978B; }
-.psp-note:focus { border-color: #1C9A0C; box-shadow: 0 0 0 2px rgba(28, 154, 12, 0.1); }
+.psp-note::placeholder { color: var(--sk-faint); }
+.psp-note:focus { border-color: var(--sk-green); box-shadow: 0 0 0 2px rgba(28, 154, 12, 0.1); }
 
 /* ============================== GROUP NAV (bawah halaman) ============================== */
 .psp-groupNav {
@@ -476,14 +476,14 @@
   flex-wrap: wrap;
   margin-top: 24px;
   padding: 16px;
-  background: #FFFFFF;
-  border: 1px solid #DCEBD8;
+  background: var(--sk-surface);
+  border: 1px solid var(--sk-line);
   border-radius: 12px;
 }
 
 .psp-groupNavInfo {
   font-size: 13px;
-  color: #5F6A5C;
+  color: var(--sk-muted);
   text-align: center;
   flex: 1 1 auto;
 }
@@ -508,10 +508,10 @@
   position: fixed; bottom: 0; right: 0;
   left: var(--sidebar-width, 260px);
   z-index: 30;
-  background: rgba(255, 255, 255, 0.97); 
+  background: color-mix(in srgb, var(--sk-surface) 97%, transparent); 
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border-top: 1px solid #DCEBD8;
+  border-top: 1px solid var(--sk-line);
   box-shadow: 0 -6px 24px rgba(19, 112, 10, 0.15);
   transition: left 0.3s ease;
 }
@@ -529,13 +529,13 @@
 }
 
 .psp-progressRow { display: flex; align-items: center; gap: 16px; }
-.psp-progressTrack { flex: 1; height: 12px; border-radius: 999px; background: #EAF6E7; overflow: hidden; border: 1px solid #C4DDBE; }
-.psp-progressFill { height: 100%; border-radius: 999px; background: #D93025; transition: width 0.4s ease, background 0.4s ease; }
-.psp-progressFill[data-level="Hijau"] { background: linear-gradient(90deg, #059669, #1C9A0C); }
-.psp-progressFill[data-level="Kuning"] { background: linear-gradient(90deg, #D97706, #E8A100); }
-.psp-progressFill[data-level="Merah"] { background: linear-gradient(90deg, #B91C1C, #D93025); }
+.psp-progressTrack { flex: 1; height: 12px; border-radius: 999px; background: var(--sk-surface-2); overflow: hidden; border: 1px solid var(--sk-line-strong); }
+.psp-progressFill { height: 100%; border-radius: 999px; background: var(--sk-danger); transition: width 0.4s ease, background 0.4s ease; }
+.psp-progressFill[data-level="Hijau"] { background: linear-gradient(90deg, #059669, var(--sk-green)); }
+.psp-progressFill[data-level="Kuning"] { background: linear-gradient(90deg, #D97706, var(--sk-warning)); }
+.psp-progressFill[data-level="Merah"] { background: linear-gradient(90deg, #B91C1C, var(--sk-danger)); }
 
-.psp-percentText { min-width: 70px; text-align: right; font-size: 18px; font-weight: 800; color: #2B2B2B; letter-spacing: -0.5px; }
+.psp-percentText { min-width: 70px; text-align: right; font-size: 18px; font-weight: 800; color: var(--sk-text); letter-spacing: -0.5px; }
 .psp-levelBadge { padding: 6px 16px; border-radius: 999px; font-size: 13px; font-weight: 800; }
 .psp-levelHijau { background: var(--good-bg); color: var(--good); border: 1px solid rgba(28, 154, 12, 0.2); }
 .psp-levelKuning { background: var(--notgood-bg); color: var(--notgood); border: 1px solid rgba(232, 161, 0, 0.2); }
@@ -544,19 +544,19 @@
 .psp-statRow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .psp-stat { 
   display: inline-flex; align-items: baseline; gap: 8px; 
-  padding: 8px 14px; border-radius: 8px; background: #EAF6E7; 
-  font-size: 13px; font-weight: 500; color: #5F6A5C; border: 1px solid #C4DDBE;
+  padding: 8px 14px; border-radius: 8px; background: var(--sk-surface-2); 
+  font-size: 13px; font-weight: 500; color: var(--sk-muted); border: 1px solid var(--sk-line-strong);
 }
-.psp-stat b { font-size: 15px; font-weight: 800; color: #2B2B2B; margin-left: 4px; }
+.psp-stat b { font-size: 15px; font-weight: 800; color: var(--sk-text); margin-left: 4px; }
 
 .psp-dotGood, .psp-dotNotGood, .psp-dotNotExist { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-.psp-dotGood { background: #1C9A0C; box-shadow: 0 0 8px rgba(28, 154, 12, 0.5); }
-.psp-dotNotGood { background: #E8A100; box-shadow: 0 0 8px rgba(232, 161, 0, 0.5); }
-.psp-dotNotExist { background: #D93025; box-shadow: 0 0 8px rgba(217, 48, 37, 0.5); }
+.psp-dotGood { background: var(--sk-green); box-shadow: 0 0 8px rgba(28, 154, 12, 0.5); }
+.psp-dotNotGood { background: var(--sk-warning); box-shadow: 0 0 8px rgba(232, 161, 0, 0.5); }
+.psp-dotNotExist { background: var(--sk-danger); box-shadow: 0 0 8px rgba(217, 48, 37, 0.5); }
 
 .psp-statusPill { margin-left: auto; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.5px; }
 .psp-statusDone { background: var(--good-bg); color: var(--good); border: 1px solid rgba(28, 154, 12, 0.3); }
-.psp-statusPending { background: #EAF6E7; color: #5F6A5C; border: 1px solid #C4DDBE; }
+.psp-statusPending { background: var(--sk-surface-2); color: var(--sk-muted); border: 1px solid var(--sk-line-strong); }
 
 /* ============================== RESPONSIVE ============================== */
 /* @media (max-width: 1024px) {
@@ -682,7 +682,7 @@
 
 @media print {
   .psp-dock, .psp-toolbar, .psp-steps, .psp-groupNav { display: none; }
-  .psp-page { padding-bottom: 0; background: #FFFFFF; color: #000; padding-left: 0; }
+  .psp-page { padding-bottom: 0; background: var(--sk-surface); color: #000; padding-left: 0; }
   .psp-page--complete { padding-bottom: 0; }
   .psp-dockInner { padding-left: 0; }
 }
@@ -702,8 +702,8 @@
 }
 
 .psp-modal {
-  background: #FFFFFF;
-  border: 1px solid #DCEBD8;
+  background: var(--sk-surface);
+  border: 1px solid var(--sk-line);
   border-radius: 16px;
   width: 100%;
   max-width: 500px;
@@ -718,25 +718,25 @@
   align-items: center;
   justify-content: space-between;
   padding: 20px 24px;
-  border-bottom: 1px solid #DCEBD8;
+  border-bottom: 1px solid var(--sk-line);
 }
 
 .psp-modalTitle {
   margin: 0;
   font-size: 18px;
   font-weight: 700;
-  color: #2B2B2B;
+  color: var(--sk-text);
 }
 
 .psp-modalClose {
   background: transparent;
   border: none;
-  color: #5F6A5C;
+  color: var(--sk-muted);
   font-size: 20px;
   cursor: pointer;
   transition: color 0.2s;
 }
-.psp-modalClose:hover { color: #D93025; }
+.psp-modalClose:hover { color: var(--sk-danger); }
 
 .psp-modalBody {
   padding: 24px;
@@ -749,10 +749,10 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #FFFFFF;
+  background: var(--sk-surface);
   padding: 20px;
   border-radius: 12px;
-  border: 1px solid #C4DDBE;
+  border: 1px solid var(--sk-line-strong);
 }
 
 .psp-modalPercent, .psp-modalPoint {
@@ -765,11 +765,11 @@
   font-size: 11px;
   text-transform: uppercase;
   font-weight: 700;
-  color: #5F6A5C;
+  color: var(--sk-muted);
 }
 .psp-modalPercent strong, .psp-modalPoint strong {
   font-size: 20px;
-  color: #1C9A0C;
+  color: var(--sk-green-text);
 }
 
 .psp-modalStats {
@@ -779,8 +779,8 @@
 }
 
 .psp-modalStatItem {
-  background: #EAF6E7;
-  border: 1px solid #C4DDBE;
+  background: var(--sk-surface-2);
+  border: 1px solid var(--sk-line-strong);
   border-radius: 8px;
   padding: 16px 12px;
   display: flex;
@@ -788,12 +788,12 @@
   align-items: center;
   gap: 8px;
   font-size: 12px;
-  color: #5F6A5C;
+  color: var(--sk-muted);
   text-align: center;
 }
 .psp-modalStatItem b {
   font-size: 20px;
-  color: #2B2B2B;
+  color: var(--sk-text);
 }
 .psp-statGood { border-color: rgba(28, 154, 12, 0.3); }
 .psp-statNotGood { border-color: rgba(232, 161, 0, 0.3); }
@@ -801,7 +801,7 @@
 
 .psp-modalFooter {
   padding: 16px 24px;
-  border-top: 1px solid #DCEBD8;
+  border-top: 1px solid var(--sk-line);
   display: flex;
   justify-content: flex-end;
 }
@@ -854,13 +854,13 @@
 
 .psp-alertSuccess {
   background: rgba(28, 154, 12, 0.15);
-  color: #1C9A0C;
+  color: var(--sk-green-text);
   border: 1px solid rgba(28, 154, 12, 0.3);
 }
 
 .psp-alertError {
   background: rgba(217, 48, 37, 0.15);
-  color: #D93025;
+  color: var(--sk-danger);
   border: 1px solid rgba(217, 48, 37, 0.3);
 }
 
@@ -888,9 +888,9 @@
 }
 
 .psp-page--locked .psp-option:hover {
-  border-color: #C4DDBE;
-  color: #5F6A5C;
-  background: #FFFFFF;
+  border-color: var(--sk-line-strong);
+  color: var(--sk-muted);
+  background: var(--sk-surface);
 }
 
 .psp-page--locked .psp-optionGood[data-active="true"]:hover {
@@ -917,7 +917,7 @@
   padding: 4px 10px;
   border-radius: 6px;
   background: rgba(217, 48, 37, 0.15);
-  color: #D93025;
+  color: var(--sk-danger);
   border: 1px solid rgba(217, 48, 37, 0.3);
   vertical-align: middle;
   text-transform: uppercase;
@@ -930,9 +930,9 @@
   width: 100% !important;
   padding: 10px 14px !important;
   border-radius: 8px !important;
-  border: 1px solid #C4DDBE !important;
-  background: #FFFFFF !important;
-  color: #2B2B2B !important;
+  border: 1px solid var(--sk-line-strong) !important;
+  background: var(--sk-surface) !important;
+  color: var(--sk-text) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   outline: none !important;
@@ -941,7 +941,7 @@
 }
 
 .psp-custom-datepicker:focus {
-  border-color: #1C9A0C !important;
+  border-color: var(--sk-green) !important;
   box-shadow: 0 0 0 2px rgba(28, 154, 12, 0.2) !important;
 }
 
@@ -952,8 +952,8 @@
 
 /* Container Kalender Pop-up */
 .react-datepicker {
-  background-color: #FFFFFF !important;
-  border: 1px solid #C4DDBE !important;
+  background-color: var(--sk-surface) !important;
+  border: 1px solid var(--sk-line-strong) !important;
   border-radius: 12px !important;
   box-shadow: 0 10px 30px rgba(19, 112, 10, 0.15) !important;
   font-family: var(--font-sans)!important;
@@ -961,54 +961,54 @@
 }
 
 .react-datepicker__header {
-  background-color: #FFFFFF !important;
-  border-bottom: 1px solid #DCEBD8 !important;
+  background-color: var(--sk-surface) !important;
+  border-bottom: 1px solid var(--sk-line) !important;
   padding-top: 12px !important;
 }
 
 .react-datepicker__current-month {
-  color: #1C9A0C !important;
+  color: var(--sk-green-text) !important;
   font-weight: 700 !important;
   font-size: 14px !important;
 }
 
 .react-datepicker__day-name {
-  color: #5F6A5C !important;
+  color: var(--sk-muted) !important;
   font-weight: 600 !important;
 }
 
 .react-datepicker__day {
-  color: #2B2B2B !important;
+  color: var(--sk-text) !important;
   border-radius: 8px !important;
   transition: all 0.2s !important;
 }
 
 .react-datepicker__day:hover {
-  background-color: #EAF6E7 !important;
+  background-color: var(--sk-surface-2) !important;
 }
 
 .react-datepicker__day--selected,
 .react-datepicker__day--keyboard-selected {
-  background-color: #1C9A0C !important;
+  background-color: var(--sk-green) !important;
   color: #FFFFFF !important;
   font-weight: 800 !important;
 }
 
 .react-datepicker__day--outside-month {
-  color: #8E978B !important;
+  color: var(--sk-faint) !important;
 }
 
 /* Panah Navigasi */
 .react-datepicker__navigation-icon::before {
-  border-color: #1C9A0C !important;
+  border-color: var(--sk-green) !important;
 }
 
 .react-datepicker__navigation:hover *::before {
-  border-color: #13700A !important;
+  border-color: var(--sk-green-dark) !important;
 }
 
 /* Warna teks hari ini */
 .react-datepicker__day--today {
-  color: #1C9A0C !important;
+  color: var(--sk-green-text) !important;
   font-weight: bold !important;
 }

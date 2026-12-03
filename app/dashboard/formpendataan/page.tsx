@@ -290,7 +290,7 @@ export default function PendataanPage() {
             >
               ‹ Sebelumnya
             </button>
-            <span style={{ fontSize: '13px', color: '#5F6A5C' }}>
+            <span style={{ fontSize: '13px', color: 'var(--sk-muted)' }}>
               Halaman {currentStep + 1} dari {totalSteps}
             </span>
             {isLast ? (
@@ -330,10 +330,10 @@ export default function PendataanPage() {
             </div>
             
             <div className="pd-modalBody">
-              <p style={{ fontSize: '13px', color: '#5F6A5C', margin: 0 }}>
+              <p style={{ fontSize: '13px', color: 'var(--sk-muted)', margin: 0 }}>
                 Pastikan semua data sudah benar. Saat Anda mengunduh, file Excel dan dokumen PDF/Excel yang dilampirkan akan dijadikan satu dalam bentuk file ZIP.
               </p>
-              <div style={{ background: '#FFFFFF', padding: '16px', borderRadius: '8px', border: '1px solid #C4DDBE', fontSize: '13px' }}>
+              <div style={{ background: 'var(--sk-surface)', padding: '16px', borderRadius: '8px', border: '1px solid var(--sk-line-strong)', fontSize: '13px' }}>
                 <strong style={{ color: 'var(--primary)', display: 'block', marginBottom: '8px' }}>Data PMV:</strong>
                 <div>Nama: {formData['namaPmv'] || '-'}</div>
                 <div>Alamat: {formData['alamat'] || '-'}</div>
