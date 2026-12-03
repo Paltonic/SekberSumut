@@ -60,10 +60,22 @@ const validUsers = [
   { username: 'PMVVVG', password: '@User045' },
   { username: 'PMVMAS', password: '@User046' },
 
-  // Sekber accounts (unchanged)
-  { username: 'Ricky Martin', password: '@Sekber001' },
-  { username: 'Felicia Livana', password: '@Sekber004' },
-  { username: 'Sher Lie', password: '@Sekber005' },
+  // Akun pengurus Sekber (jabatan ada di app/data/pengurus.ts)
+  { username: 'Ricky Martin', password: '@Sekber001' }, //Sekprov
+  { username: 'Jeffrey Prasetio', password: '@Sekber002' }, //Wasek I
+  { username: 'Tomy Wijaya', password: '@Sekber003' }, //Wasek II
+  { username: 'Felicia Livana', password: '@Sekber004' }, //Wasek III
+  { username: 'Calvin', password: '@Sekber005' }, //Wasek IV
+  { username: 'Swadistra Waren', password: '@Sekber006' }, //Wasek V
+  { username: 'Sher Lie', password: '@Sekber007' }, //Wasek VI
+  { username: 'Chinny Paramita', password: '@Sekber008' }, //Wasek VII
+  { username: 'Louise Derizhy', password: '@Sekber009' }, //Kabid Sekre
+  { username: 'Chelyfen', password: '@Sekber010' }, //Kabid Bendahara
+  { username: 'Budiman', password: '@Sekber011' }, //Kabid Gabi
+  { username: 'Phantohan', password: '@Sekber012' }, //Kabid Pelayanan Dharma
+  { username: 'Frederick Liko', password: '@Sekber013' }, //Kabid PSDM
+  { username: 'Ryan Efendi', password: '@Sekber014' }, //Kabid Mitra
+  { username: 'Chintya', password: '@Sekber015' }, //Kabid Medkom
 ];
 
 export default function LoginPage() {

@@ -12,6 +12,7 @@ import EventCalendar from '../components/events/EventCalendar';
 import EventFormModal from '../components/events/EventFormModal';
 import { useUser } from './layout';
 import './Dashboard.css';
+import { JABATAN_PENGURUS, PENGURUS_USERNAMES } from '../data/pengurus';
 
 // ============================================================
 // KONFIGURASI ROLE & JABATAN MANUAL DI CODE
@@ -19,7 +20,7 @@ import './Dashboard.css';
 const ROLE_LISTS: Record<'admin' | 'pmv' | 'pengurus', string[]> = {
   admin:    ['Admin Sekber'],
   pmv:      ['PMBE', 'PMVMAS', 'PMVDA'],
-  pengurus: ['Ricky Martin', 'Felicia Livana', 'Sher Lie'],
+  pengurus: PENGURUS_USERNAMES, // daftar lengkap di app/data/pengurus.ts
 };
 
 const JABATAN_BY_USERNAME: Record<string, string> = {
@@ -27,9 +28,7 @@ const JABATAN_BY_USERNAME: Record<string, string> = {
   'PMBE':           'Anggota PMV/C',
   'PMVMAS':         'Anggota PMV/C',
   'PMVDA':          'Anggota PMV/C',
-  'Ricky Martin':   'Sekretaris Provinsi',
-  'Felicia Livana': 'Wakil Sekretaris Provinsi III',
-  'Sher Lie':       'Wakil Sekretaris Provinsi IV',
+  ...JABATAN_PENGURUS, // jabatan pengurus dari app/data/pengurus.ts
 };
 
 // ================= TIPE =================

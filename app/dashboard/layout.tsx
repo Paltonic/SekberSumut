@@ -14,6 +14,7 @@ import { auth } from '../../lib/firebase'; // Pastikan path ini benar
 import './layout.css';
 import ThemeToggle from '../components/app/ThemeToggle';
 import InstallAppButton from '../components/app/InstallAppButton';
+import { PENGURUS } from '../data/pengurus';
 import logoPMBE from '../assets/logo_pmbe.png';
 import logoIMG from '../assets/sekber_logo.png';
 
@@ -259,21 +260,12 @@ const userProfiles: Record<string, any> = {
     status: 'Aktif', isActive: true, pspStatus: 'Belum Selesai', isPspActive: false,
     avatarUrl: '',
   },
-  'Ricky Martin' : {
-    major: 'Sekber PMVBI Sumatera Utara', divisi: 'Sekretaris Provinsi',
+  // Profil pengurus dibuat otomatis dari app/data/pengurus.ts
+  ...Object.fromEntries(PENGURUS.map((p) => [p.username, {
+    major: 'Sekber PMVBI Sumatera Utara', divisi: p.jabatan,
     status: 'Aktif', isActive: true, pspStatus: 'Belum Selesai', isPspActive: false,
-    avatarUrl: 'https://drive.google.com/file/d/1ZUvHHepub0A4m_lah9y0iz-cTWICUe1S/view?usp=drive_link',
-  },
-  'Felicia Livana' : {
-    major: 'Sekber PMVBI Sumatera Utara', divisi: 'Wakil Sekretaris Provinsi III',
-    status: 'Aktif', isActive: true, pspStatus: 'Belum Selesai', isPspActive: false,
-    avatarUrl: 'https://drive.google.com/file/d/1OdmiH1ptY8qv_-ymGlqNO-z4N9tDopqa/view?usp=drive_link',
-  },
-  'Sher Lie' : {
-    major: 'Sekber PMVBI Sumatera Utara', divisi: 'Wakil Sekretaris Provinsi IV',
-    status: 'Aktif', isActive: true, pspStatus: 'Belum Selesai', isPspActive: false,
-    avatarUrl: 'https://drive.google.com/file/d/1eTCzInNHuqxjksE33zlpo6rAU8F0VJtW/view?usp=drive_link',
-  },
+    avatarUrl: p.avatarUrl || '',
+  }])),
 };
 
 /* ---------- Menu ---------- */

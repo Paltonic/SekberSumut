@@ -1,0 +1,40 @@
+// ============================================================
+// DAFTAR PENGURUS SEKBER PMVBI (Pemuda Buddhayana) PROVINSI SUMATERA UTARA
+// Satu-satunya tempat untuk menambah / mengubah pengurus.
+// Dipakai oleh: dashboard (role & jabatan) dan profil di layout dashboard.
+// Password login ada di app/login/page.tsx (validUsers).
+// username harus sama persis dengan username login.
+// ============================================================
+export type Pengurus = {
+  username: string;
+  jabatan: string;
+  avatarUrl?: string;
+};
+
+export const PENGURUS: Pengurus[] = [
+  { username: 'Ricky Martin',     jabatan: 'Sekretaris Provinsi',
+    avatarUrl: 'https://drive.google.com/file/d/1ZUvHHepub0A4m_lah9y0iz-cTWICUe1S/view?usp=drive_link' },
+  { username: 'Jeffrey Prasetio', jabatan: 'Wakil Sekretaris Provinsi I' },
+  { username: 'Tomy Wijaya',      jabatan: 'Wakil Sekretaris Provinsi II' },
+  { username: 'Felicia Livana',   jabatan: 'Wakil Sekretaris Provinsi III',
+    avatarUrl: 'https://drive.google.com/file/d/1OdmiH1ptY8qv_-ymGlqNO-z4N9tDopqa/view?usp=drive_link' },
+  { username: 'Calvin',           jabatan: 'Wakil Sekretaris Provinsi IV' },
+  { username: 'Swadistra Waren',  jabatan: 'Wakil Sekretaris Provinsi V' },
+  { username: 'Sher Lie',         jabatan: 'Wakil Sekretaris Provinsi VI',
+    avatarUrl: 'https://drive.google.com/file/d/1eTCzInNHuqxjksE33zlpo6rAU8F0VJtW/view?usp=drive_link' },
+  { username: 'Chinny Paramita',  jabatan: 'Wakil Sekretaris Provinsi VII' },
+  { username: 'Louise Derizhy',   jabatan: 'Ketua Bidang Kesekretariatan' },
+  { username: 'Chelyfen',         jabatan: 'Ketua Bidang Keuangan (Bendahara)' },
+  { username: 'Budiman',          jabatan: 'Ketua Bidang GABI' },
+  { username: 'Phantohan',        jabatan: 'Ketua Bidang Pelayanan Dharma' },
+  { username: 'Frederick Liko',   jabatan: 'Ketua Bidang PSDM' },
+  { username: 'Ryan Efendi',      jabatan: 'Ketua Bidang Kemitraan' },
+  { username: 'Chintya',          jabatan: 'Ketua Bidang Media Komunikasi',
+    avatarUrl : 'https://drive.google.com/file/d/1YIAFOFj_VgkY0Qat_03StsFih9ZlBTDY/view?usp=drive_link'},
+];
+
+export const PENGURUS_USERNAMES = PENGURUS.map((p) => p.username);
+
+export const JABATAN_PENGURUS: Record<string, string> = Object.fromEntries(
+  PENGURUS.map((p) => [p.username, p.jabatan]),
+);
