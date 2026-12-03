@@ -78,8 +78,8 @@ export function buatPesanWA(data: LaporanData): string {
   const rows = barisLengkap(data.rows);
   rows.forEach((r, i) => {
     lines.push(`${i + 1}. *${clean(r.kegiatan)}*`);
-    lines.push(`    📅 ${formatTanggalKegiatan(r)}`);
-    lines.push(`    📍 ${clean(r.tempat)}`);
+    lines.push(`    Tanggal : ${formatTanggalKegiatan(r)}`);
+    lines.push(`    Lokasi  : ${clean(r.tempat)}`);
     if (i < rows.length - 1) lines.push('');
   });
   lines.push('');
