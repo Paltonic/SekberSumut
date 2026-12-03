@@ -9,6 +9,8 @@ export type Pengurus = {
   username: string;
   jabatan: string;
   avatarUrl?: string;
+  /** Nama seksi yang dipimpin. Diisi = Ketua Bidang → bisa membuat Laporan Kegiatan Seksi */
+  seksi?: string;
 };
 
 export const PENGURUS: Pengurus[] = [
@@ -23,13 +25,13 @@ export const PENGURUS: Pengurus[] = [
   { username: 'Sher Lie',         jabatan: 'Wakil Sekretaris Provinsi VI',
     avatarUrl: 'https://drive.google.com/file/d/1eTCzInNHuqxjksE33zlpo6rAU8F0VJtW/view?usp=drive_link' },
   { username: 'Chinny Paramita',  jabatan: 'Wakil Sekretaris Provinsi VII' },
-  { username: 'Louise Derizhy',   jabatan: 'Ketua Bidang Kesekretariatan' },
-  { username: 'Chelyfen',         jabatan: 'Ketua Bidang Keuangan (Bendahara)' },
-  { username: 'Budiman',          jabatan: 'Ketua Bidang GABI' },
-  { username: 'Phantohan',        jabatan: 'Ketua Bidang Pelayanan Dharma' },
-  { username: 'Frederick Liko',   jabatan: 'Ketua Bidang PSDM' },
-  { username: 'Ryan Efendi',      jabatan: 'Ketua Bidang Kemitraan' },
-  { username: 'Chintya',          jabatan: 'Ketua Bidang Media Komunikasi',
+  { username: 'Louise Derizhy',   jabatan: 'Ketua Bidang Kesekretariatan', seksi: 'Kesekretariatan' },
+  { username: 'Chelyfen',         jabatan: 'Ketua Bidang Keuangan (Bendahara)', seksi: 'Keuangan' },
+  { username: 'Budiman',          jabatan: 'Ketua Bidang GABI', seksi: 'GABI' },
+  { username: 'Phantohan',        jabatan: 'Ketua Bidang Pelayanan Dharma', seksi: 'Pelayanan Dharma' },
+  { username: 'Frederick Liko',   jabatan: 'Ketua Bidang PSDM', seksi: 'Pengembangan SDM' },
+  { username: 'Ryan Efendi',      jabatan: 'Ketua Bidang Kemitraan', seksi: 'Kemitraan' },
+  { username: 'Chintya',          jabatan: 'Ketua Bidang Media Komunikasi', seksi: 'Media Komunikasi',
     avatarUrl : 'https://drive.google.com/file/d/1YIAFOFj_VgkY0Qat_03StsFih9ZlBTDY/view?usp=drive_link'},
 ];
 
@@ -38,3 +40,12 @@ export const PENGURUS_USERNAMES = PENGURUS.map((p) => p.username);
 export const JABATAN_PENGURUS: Record<string, string> = Object.fromEntries(
   PENGURUS.map((p) => [p.username, p.jabatan]),
 );
+
+/** Nama seksi milik akun ini (hanya Ketua Bidang), atau null */
+export function seksiOf(username: string): string | null {
+  return PENGURUS.find((p) => p.username === username)?.seksi || null;
+}
+
+export function isKetuaBidang(username: string): boolean {
+  return !!seksiOf(username);
+}

@@ -14,7 +14,7 @@ import { auth } from '../../lib/firebase'; // Pastikan path ini benar
 import './layout.css';
 import ThemeToggle from '../components/app/ThemeToggle';
 import InstallAppButton from '../components/app/InstallAppButton';
-import { PENGURUS } from '../data/pengurus';
+import { PENGURUS, isKetuaBidang } from '../data/pengurus';
 import logoPMBE from '../assets/logo_pmbe.png';
 import logoIMG from '../assets/sekber_logo.png';
 
@@ -277,6 +277,8 @@ const menuItems = [
     subItems: [{ name: 'PMV A', href: '#' }, { name: 'PMV B', href: '#' }, { name: 'PMV C', href: '#' }] },
   { name: 'Program Standar PMV/C(PSP)', href: '/dashboard/formpsp', hasSubmenu: false },
   { name: 'Pengkinian Data', href:'/dashboard/formpendataan', hasSubmenu:false },
+  // Hanya tampil untuk akun Ketua Bidang (lihat app/data/pengurus.ts → seksi)
+  { name: 'Laporan Kegiatan', href: '/dashboard/laporan', hasSubmenu: false, onlyKetuaBidang: true },
   { name: 'Berita',          href: '#', hasSubmenu: false },
   { name: 'Pelatihan',       href: '#', hasSubmenu: false },
 ];
@@ -400,7 +402,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               </div>
             </div>
             <ul className="sidebar-menu">
-              {menuItems.map((item) => {
+              {menuItems.filter((item) => !item.onlyKetuaBidang || isKetuaBidang(username)).map((item) => {
                 const isOpen = openMenus.includes(item.name);
                 const isActive = pathname === item.href;
 
