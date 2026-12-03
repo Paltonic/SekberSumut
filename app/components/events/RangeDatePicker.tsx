@@ -10,14 +10,26 @@ type Props = {
   start: string;           // YYYY-MM-DD ('' = belum dipilih)
   end: string;             // YYYY-MM-DD ('' = belum dipilih)
   onChange: (start: string, end: string) => void;
+  /** 'range' (default) = mulai–selesai; 'single' = satu tanggal saja */
+  mode?: 'range' | 'single';
+  /** Batas tanggal yang boleh dipilih (YYYY-MM-DD, opsional) */
+  min?: string;
+  max?: string;
+  /** Bulan yang ditampilkan pertama kali jika belum ada tanggal (YYYY-MM-DD) */
+  initialView?: string;
+  /** Dipanggil setelah pilihan lengkap (single: 1 klik, range: klik tanggal selesai) */
+  onComplete?: () => void;
 };
 
 /**
  * Pemilih rentang tanggal ala booking hotel / tiket pesawat:
  * klik tanggal mulai, lalu klik tanggal selesai. Dua bulan tampil berdampingan.
  */
-export default function RangeDatePicker({ start, end, onChange }: Props) {
-  const initial = start ? fromKey(start) : new Date();
+export default function RangeDatePicker({
+  start, end, onChange, mode = 'range', min, max, initialView, onComplete,
+}: Props) {
+  const single = mode === 'single';
+  const initial = start ? fromKey(start) : initialView ? fromKey(initialView) : new Date();
   const [viewYear, setViewYear] = useState(initial.getFullYear());
   const [viewMonth, setViewMonth] = useState(initial.getMonth());
   const [hoverKey, setHoverKey] = useState<string>('');
@@ -39,7 +51,15 @@ export default function RangeDatePicker({ start, end, onChange }: Props) {
     setViewMonth(d.getMonth());
   };
 
+  const isDisabled = (key: string) => (!!min && key < min) || (!!max && key > max);
+
   const handlePick = (key: string) => {
+    if (isDisabled(key)) return;
+    if (single) {
+      onChange(key, key);
+      onComplete?.();
+      return;
+    }
     if (!pickingEnd || !start || key < start) {
       onChange(key, key);
       setPickingEnd(true);
@@ -48,10 +68,11 @@ export default function RangeDatePicker({ start, end, onChange }: Props) {
     onChange(start, key);
     setPickingEnd(false);
     setHoverKey('');
+    onComplete?.();
   };
 
   // Rentang yang di-highlight (termasuk pratinjau saat hover)
-  const previewEnd = pickingEnd && hoverKey && start && hoverKey >= start ? hoverKey : end;
+  const previewEnd = !single && pickingEnd && hoverKey && start && hoverKey >= start && !isDisabled(hoverKey) ? hoverKey : end;
   const rangeStart = start;
   const rangeEnd = previewEnd || start;
 
@@ -59,33 +80,39 @@ export default function RangeDatePicker({ start, end, onChange }: Props) {
 
   return (
     <div className="ev-range">
-      <div className="ev-range-summary">
+      <div className={`ev-range-summary ${single ? 'single' : ''}`}>
         <button
           type="button"
           className={`ev-range-box ${!pickingEnd ? 'focus' : ''}`}
           onClick={() => setPickingEnd(false)}
         >
-          <span className="ev-range-label">Mulai</span>
+          <span className="ev-range-label">{single ? 'Tanggal' : 'Mulai'}</span>
           <span className="ev-range-value">{start ? formatWeekdayLong(start) : 'Pilih tanggal'}</span>
         </button>
-        <div className="ev-range-arrow">
-          <CalendarDays size={16} />
-          {totalDays > 0 && <span>{totalDays} hari</span>}
-        </div>
-        <button
-          type="button"
-          className={`ev-range-box ${pickingEnd ? 'focus' : ''}`}
-          onClick={() => start && setPickingEnd(true)}
-        >
-          <span className="ev-range-label">Selesai</span>
-          <span className="ev-range-value">{end ? formatWeekdayLong(end) : 'Pilih tanggal'}</span>
-        </button>
+        {!single && (
+          <>
+            <div className="ev-range-arrow">
+              <CalendarDays size={16} />
+              {totalDays > 0 && <span>{totalDays} hari</span>}
+            </div>
+            <button
+              type="button"
+              className={`ev-range-box ${pickingEnd ? 'focus' : ''}`}
+              onClick={() => start && setPickingEnd(true)}
+            >
+              <span className="ev-range-label">Selesai</span>
+              <span className="ev-range-value">{end ? formatWeekdayLong(end) : 'Pilih tanggal'}</span>
+            </button>
+          </>
+        )}
       </div>
 
       <p className="ev-range-hint">
-        {pickingEnd
-          ? 'Sekarang klik tanggal selesai (klik tanggal yang sama untuk acara 1 hari).'
-          : 'Klik tanggal mulai acara.'}
+        {single
+          ? 'Klik tanggal kegiatan.'
+          : pickingEnd
+            ? 'Sekarang klik tanggal selesai (klik tanggal yang sama untuk acara 1 hari).'
+            : 'Klik tanggal mulai acara.'}
       </p>
 
       <div className="ev-range-months" onMouseLeave={() => setHoverKey('')}>
@@ -120,6 +147,7 @@ export default function RangeDatePicker({ start, end, onChange }: Props) {
                   const key = toKey(d);
                   const inMonth = d.getMonth() === m;
                   if (!inMonth) return <span key={key} className="ev-range-cell empty" />;
+                  const disabled = isDisabled(key);
                   const isStart = key === rangeStart;
                   const isEnd = key === rangeEnd;
                   const inRange = rangeStart && key > rangeStart && key < rangeEnd;
@@ -131,6 +159,7 @@ export default function RangeDatePicker({ start, end, onChange }: Props) {
                     isStart && isEnd ? 'single' : '',
                     rangeStart && rangeEnd > rangeStart && (isStart || isEnd || inRange) ? 'has-range' : '',
                     key === todayKey ? 'today' : '',
+                    disabled ? 'disabled' : '',
                   ].join(' ');
                   return (
                     <button
@@ -139,6 +168,7 @@ export default function RangeDatePicker({ start, end, onChange }: Props) {
                       className={cls}
                       onClick={() => handlePick(key)}
                       onMouseEnter={() => setHoverKey(key)}
+                      disabled={disabled}
                     >
                       <span>{d.getDate()}</span>
                     </button>

@@ -2,11 +2,15 @@
 // LAPORAN KEGIATAN SEKSI — format teks (WA / .txt) dan PDF
 // Tanpa library tambahan: PDF dibuat langsung di browser.
 // ============================================================
-import { MONTHS_ID, MONTHS_SHORT_ID, fromKey } from './events';
+import { MONTHS_ID, MONTHS_SHORT_ID, formatRange, fromKey } from './events';
+
+/** Nomor WhatsApp tujuan laporan (format internasional, tanpa + dan spasi). 0822-4268-1195 */
+export const WA_TUJUAN_LAPORAN = '6282242681195';
 
 export type KegiatanRow = {
   id: string;
-  tanggal: string;   // YYYY-MM-DD
+  tanggal: string;   // YYYY-MM-DD (mulai)
+  tanggalSelesai?: string; // YYYY-MM-DD, diisi jika kegiatan lebih dari 1 hari
   kegiatan: string;
   tempat: string;
 };
@@ -26,6 +30,12 @@ const ORG_LINE_2 = 'PROVINSI SUMATERA UTARA';
 export function formatTanggalLaporan(key: string): string {
   const d = fromKey(key);
   return `${d.getDate()} ${MONTHS_SHORT_ID[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+/** "1 Nov 2026" atau rentang "3 – 5 Nov 2026" / "29 Nov – 2 Des 2026" */
+export function formatTanggalKegiatan(r: Pick<KegiatanRow, 'tanggal' | 'tanggalSelesai'>): string {
+  if (r.tanggalSelesai && r.tanggalSelesai > r.tanggal) return formatRange(r.tanggal, r.tanggalSelesai);
+  return formatTanggalLaporan(r.tanggal);
 }
 
 export function judulLaporan(data: LaporanData): string[] {
@@ -68,7 +78,7 @@ export function buatPesanWA(data: LaporanData): string {
   const rows = barisLengkap(data.rows);
   rows.forEach((r, i) => {
     lines.push(`${i + 1}. *${clean(r.kegiatan)}*`);
-    lines.push(`    📅 ${formatTanggalLaporan(r.tanggal)}`);
+    lines.push(`    📅 ${formatTanggalKegiatan(r)}`);
     lines.push(`    📍 ${clean(r.tempat)}`);
     if (i < rows.length - 1) lines.push('');
   });
@@ -148,9 +158,9 @@ export function buatPdfLaporan(data: LaporanData): Blob {
   const PAGE_W = 595.28, PAGE_H = 841.89, M = 56;
   const COLS = [
     { title: 'No', w: 30 },
-    { title: 'Tanggal', w: 84 },
-    { title: 'Kegiatan', w: 214 },
-    { title: 'Tempat', w: PAGE_W - 2 * M - 30 - 84 - 214 },
+    { title: 'Tanggal', w: 98 },
+    { title: 'Kegiatan', w: 206 },
+    { title: 'Tempat', w: PAGE_W - 2 * M - 30 - 98 - 206 },
   ];
   const SIZE = 10, LH = 13.5, PAD = 6;
   const GREEN = '0.110 0.604 0.047';       // #1C9A0C
@@ -198,7 +208,7 @@ export function buatPdfLaporan(data: LaporanData): Blob {
   } else {
     drawHeaderRow();
     barisLengkap(data.rows).forEach((r, i) =>
-      drawRow([String(i + 1), formatTanggalLaporan(r.tanggal), r.kegiatan, r.tempat], false));
+      drawRow([String(i + 1), formatTanggalKegiatan(r), r.kegiatan, r.tempat], false));
   }
   pages.push(ops.join('\n'));
 

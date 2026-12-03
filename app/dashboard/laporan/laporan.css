@@ -128,3 +128,57 @@
   .lp-row-fields { grid-template-columns: 1fr; }
   .lp-remove { margin-top: 0; }
 }
+
+/* ---------- Tombol tanggal (membuka popup) ---------- */
+.lp-date-btn {
+  display: flex; align-items: center; gap: 8px; width: 100%; height: 42px; padding: 0 12px;
+  border-radius: 10px; border: 1px solid var(--sk-line-strong); background: var(--sk-surface);
+  color: var(--sk-text); font: 600 14px var(--font-sans); cursor: pointer; text-align: left;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.lp-date-btn svg { width: 17px; height: 17px; flex-shrink: 0; color: var(--sk-green-text); }
+.lp-date-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lp-date-btn.empty { color: var(--sk-faint); font-weight: 500; }
+.lp-date-btn:hover, .lp-date-btn:focus-visible { border-color: var(--sk-green); box-shadow: 0 0 0 3px rgba(28, 154, 12, .15); outline: none; }
+
+/* ---------- Popup pilih tanggal ---------- */
+.lp-modal-backdrop {
+  position: fixed; inset: 0; z-index: 2600; padding: 16px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--sk-overlay); backdrop-filter: blur(3px);
+}
+.lp-modal {
+  width: 100%; max-width: 720px; max-height: calc(100dvh - 32px); overflow-y: auto;
+  background: var(--sk-surface); color: var(--sk-text);
+  border-radius: 18px; padding: 18px 20px 20px; box-shadow: var(--sk-shadow-lg);
+  font-family: var(--font-sans);
+}
+.lp-modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.lp-modal-head h3 { margin: 0; font-size: 18px; }
+.lp-modal-head .lp-remove { margin-top: 0; }
+
+/* Pilihan mode ala tiket pesawat: sekali jalan / pulang-pergi */
+.lp-mode {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 14px;
+  border-radius: 999px; background: var(--sk-surface-2);
+}
+.lp-mode button {
+  height: 38px; border: 0; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--sk-muted); font: 600 14px var(--font-sans);
+}
+.lp-mode button.active { background: var(--sk-green); color: #FFFFFF; }
+
+/* Kalender di popup memakai komponen yang sama dengan form jadwal; sesuaikan warnanya */
+.lp-modal .ev-range { background: var(--sk-surface); border-color: var(--sk-line); }
+.lp-modal .ev-range-box { background: var(--sk-surface-2); border-color: transparent; color: var(--sk-text); }
+.lp-modal .ev-range-box.focus { border-color: var(--sk-green); }
+.lp-modal .ev-range-cell { color: var(--sk-text); }
+
+.lp-modal-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px;
+  font-size: 12.5px; color: var(--sk-muted);
+}
+@media (max-width: 560px) {
+  .lp-modal { padding: 14px; }
+  .lp-modal-foot { flex-direction: column; align-items: stretch; }
+}

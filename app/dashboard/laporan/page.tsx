@@ -6,8 +6,11 @@ import { useUser } from '../layout';
 import { seksiOf } from '../../data/pengurus';
 import { MONTHS_ID } from '../../../lib/events';
 import {
-  KegiatanRow, LaporanData, barisLengkap, buatPdfLaporan, buatPesanWA, namaFileLaporan,
+  KegiatanRow, LaporanData, WA_TUJUAN_LAPORAN, barisLengkap, buatPdfLaporan, buatPesanWA,
+  formatTanggalKegiatan, namaFileLaporan,
 } from '../../../lib/laporan';
+import RangeDatePicker from '../../components/events/RangeDatePicker';
+import '../../components/events/events.css';
 import './laporan.css';
 
 // ============================================================
@@ -66,6 +69,9 @@ export default function LaporanKegiatanPage() {
   const [tidakAdaKegiatan, setTidakAdaKegiatan] = useState(false);
   const [showErrors, setShowErrors] = useState(false);
   const [toast, setToast] = useState('');
+  // Pemilih tanggal (popup): baris yang sedang diatur & modenya
+  const [pickerRowId, setPickerRowId] = useState<string | null>(null);
+  const [pickerMode, setPickerMode] = useState<'single' | 'range'>('single');
 
   const draftKey = `laporan-seksi:${username}:${tahun}-${pad(bulan + 1)}`;
 
@@ -108,6 +114,8 @@ export default function LaporanKegiatanPage() {
 
   const minDate = `${tahun}-${pad(bulan + 1)}-01`;
   const maxDate = `${tahun}-${pad(bulan + 1)}-${pad(new Date(tahun, bulan + 1, 0).getDate())}`;
+  // Rentang boleh berakhir di bulan berikutnya (cth: 29 Nov – 2 Des), tapi harus mulai di bulan laporan
+  const maxDateRentang = `${new Date(tahun, bulan + 2, 0).getFullYear()}-${pad(new Date(tahun, bulan + 2, 0).getMonth() + 1)}-${pad(new Date(tahun, bulan + 2, 0).getDate())}`;
 
   const data: LaporanData = useMemo(
     () => ({ bulan, tahun, seksi: seksi || '', rows, tidakAdaKegiatan }),
@@ -132,6 +140,19 @@ export default function LaporanKegiatanPage() {
 
   const updateRow = (id: string, field: keyof KegiatanRow, value: string) =>
     setRows((rs) => rs.map((r) => (r.id === id ? { ...r, [field]: value } : r)));
+  const pickerRow = rows.find((r) => r.id === pickerRowId) || null;
+  const openPicker = (r: KegiatanRow) => {
+    setPickerMode(r.tanggalSelesai && r.tanggalSelesai > r.tanggal ? 'range' : 'single');
+    setPickerRowId(r.id);
+  };
+  const closePicker = () => setPickerRowId(null);
+  const setRowDates = (id: string, start: string, end: string) =>
+    setRows((rs) => rs.map((r) => (r.id === id ? { ...r, tanggal: start, tanggalSelesai: end > start ? end : '' } : r)));
+  const switchMode = (mode: 'single' | 'range') => {
+    setPickerMode(mode);
+    if (mode === 'single' && pickerRow) setRowDates(pickerRow.id, pickerRow.tanggal, pickerRow.tanggal);
+  };
+
   const removeRow = (id: string) =>
     setRows((rs) => (rs.length > 1 ? rs.filter((r) => r.id !== id) : [emptyRow()]));
   const addRow = () => setRows((rs) => [...rs, emptyRow()]);
@@ -167,7 +188,7 @@ export default function LaporanKegiatanPage() {
   };
   const handleWhatsApp = () => {
     if (!validate()) return;
-    window.open(`https://wa.me/?text=${encodeURIComponent(teks)}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/${WA_TUJUAN_LAPORAN}?text=${encodeURIComponent(teks)}`, '_blank', 'noopener,noreferrer');
   };
   const handlePdf = () => {
     if (!validate()) return;
@@ -239,16 +260,19 @@ export default function LaporanKegiatanPage() {
                     <li key={r.id} className={`lp-row ${err ? 'has-error' : ''}`}>
                       <span className="lp-no">{i + 1}</span>
                       <div className="lp-row-fields">
-                        <label className="lp-field">
+                        <div className="lp-field">
                           <span>Tanggal</span>
-                          <input
-                            type="date"
-                            value={r.tanggal}
-                            min={minDate}
-                            max={maxDate}
-                            onChange={(e) => updateRow(r.id, 'tanggal', e.target.value)}
-                          />
-                        </label>
+                          <button
+                            type="button"
+                            className={`lp-date-btn ${r.tanggal ? '' : 'empty'}`}
+                            onClick={() => openPicker(r)}
+                          >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <rect x="3" y="4.5" width="18" height="16" rx="2.5" /><path d="M3 9.5h18M8 2.5v4M16 2.5v4" />
+                            </svg>
+                            <span>{r.tanggal ? formatTanggalKegiatan(r) : 'Pilih tanggal'}</span>
+                          </button>
+                        </div>
                         <label className="lp-field grow">
                           <span>Kegiatan</span>
                           <input
@@ -303,9 +327,44 @@ export default function LaporanKegiatanPage() {
             <button type="button" className="lp-btn ghost" onClick={handleCopy}>Salin Pesan</button>
             <button type="button" className="lp-btn ghost" onClick={handlePdf}>Download PDF</button>
           </div>
-          <p className="lp-note">&ldquo;Kirim lewat WhatsApp&rdquo; membuka WhatsApp dengan pesan yang sudah terisi. Pilih chat tujuan (bisa juga chat ke diri sendiri sebagai catatan), lalu kirim. PDF berisi laporan yang sama dalam bentuk tabel.</p>
+          <p className="lp-note">&ldquo;Kirim lewat WhatsApp&rdquo; membuka chat ke <b>0822-4268-1195</b> dengan pesan yang sudah terisi. Tinggal tekan kirim. PDF berisi laporan yang sama dalam bentuk tabel.</p>
         </aside>
       </div>
+
+      {/* POPUP PILIH TANGGAL — ala tiket pesawat: sekali jalan / pulang-pergi */}
+      {pickerRow && (
+        <div className="lp-modal-backdrop" onMouseDown={closePicker}>
+          <div className="lp-modal" role="dialog" aria-modal="true" aria-label="Pilih tanggal kegiatan" onMouseDown={(e) => e.stopPropagation()}>
+            <div className="lp-modal-head">
+              <h3>Tanggal Kegiatan</h3>
+              <button type="button" className="lp-remove" onClick={closePicker} aria-label="Tutup">✕</button>
+            </div>
+            <div className="lp-mode" role="tablist">
+              <button type="button" className={pickerMode === 'single' ? 'active' : ''} onClick={() => switchMode('single')}>
+                Satu tanggal
+              </button>
+              <button type="button" className={pickerMode === 'range' ? 'active' : ''} onClick={() => switchMode('range')}>
+                Rentang tanggal (PP)
+              </button>
+            </div>
+            <RangeDatePicker
+              key={`${pickerRow.id}-${pickerMode}`}
+              mode={pickerMode}
+              start={pickerRow.tanggal}
+              end={pickerRow.tanggalSelesai || pickerRow.tanggal}
+              min={minDate}
+              max={pickerMode === 'single' ? maxDate : maxDateRentang}
+              initialView={minDate}
+              onChange={(st, en) => setRowDates(pickerRow.id, st, en)}
+              onComplete={closePicker}
+            />
+            <div className="lp-modal-foot">
+              <span>Hanya tanggal di bulan {MONTHS_ID[bulan]} {tahun} yang bisa dipilih sebagai tanggal mulai.</span>
+              <button type="button" className="lp-btn primary" onClick={closePicker}>Selesai</button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {toast && <div className="lp-toast" role="status">{toast}</div>}
     </div>
