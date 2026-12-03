@@ -33,8 +33,11 @@
 .login-left-overlay {
   position: absolute;
   inset: 0;
-  /* Lapisan Hijau Tua di bawah agar teks putih tetap kontras */
-  background: linear-gradient(to top, rgba(19, 112, 10, 0.92) 0%, rgba(19, 112, 10, 0.45) 35%, transparent 65%);
+  background:
+    /* Fade ke kanan agar foto menyatu dengan latar form (ikut mode terang/gelap) */
+    linear-gradient(to right, transparent 45%, color-mix(in srgb, var(--sk-surface) 70%, transparent) 78%, var(--sk-surface) 100%),
+    /* Hijau Tua di bawah agar teks putih tetap kontras */
+    linear-gradient(to top, rgba(19, 112, 10, 0.92) 0%, rgba(19, 112, 10, 0.45) 35%, transparent 65%);
 }
 
 .login-left-content {
@@ -45,6 +48,7 @@
   flex-direction: column;
   justify-content: flex-end;
   padding: 2rem;
+  padding-right: 22%; /* jauhkan teks dari area fade di kanan */
   padding-bottom: 4rem;
   color: white;
 }
