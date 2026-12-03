@@ -45,9 +45,17 @@ function download(blob: Blob, filename: string) {
 type Draft = { rows: KegiatanRow[]; tidakAdaKegiatan: boolean };
 
 /** Tampilkan teks WA dengan format *tebal* dan _miring_ seperti di WhatsApp */
+/** Tampilkan teks WA dengan format ```monospace```, *tebal*, dan _miring_ seperti di WhatsApp */
 function renderWA(text: string) {
   return text.split('\n').map((line, i) => {
-    const parts = line.split(/(\*[^*]+\*|_[^_]+_)/g).filter(Boolean).map((part, j) => {
+    const parts = line.split(/(```[^`]+```|\*[^*]+\*|_[^_]+_)/g).filter(Boolean).map((part, j) => {
+      if (/^```[^`]+```$/.test(part)) {
+        return (
+          <code key={j} style={{ fontFamily: 'ui-monospace, Menlo, Consolas, monospace', fontSize: '0.92em', whiteSpace: 'pre' }}>
+            {part.slice(3, -3)}
+          </code>
+        );
+      }
       if (/^\*[^*]+\*$/.test(part)) return <b key={j}>{part.slice(1, -1)}</b>;
       if (/^_[^_]+_$/.test(part)) return <i key={j}>{part.slice(1, -1)}</i>;
       return <span key={j}>{part}</span>;
