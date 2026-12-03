@@ -15,7 +15,8 @@ import './laporan.css';
 // Hasil: pesan WhatsApp yang rapi + file PDF (tidak dikirim ke server)
 // ============================================================
 
-const newId = () => Math.random().toString(36).slice(2, 10);
+// Hanya dipanggil di event handler / useEffect (bukan saat render)
+const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 const emptyRow = (): KegiatanRow => ({ id: newId(), tanggal: '', kegiatan: '', tempat: '' });
 const pad = (x: number) => String(x).padStart(2, '0');
 
@@ -59,7 +60,9 @@ export default function LaporanKegiatanPage() {
   const [ready, setReady] = useState(false);
   const [bulan, setBulan] = useState(0);
   const [tahun, setTahun] = useState(2026);
-  const [rows, setRows] = useState<KegiatanRow[]>([emptyRow()]);
+  // ID awal dibuat tetap (bukan acak) agar aman saat prerender Next.js;
+  // baris baru dari tombol/efek tetap memakai newId().
+  const [rows, setRows] = useState<KegiatanRow[]>(() => [{ id: 'row-awal', tanggal: '', kegiatan: '', tempat: '' }]);
   const [tidakAdaKegiatan, setTidakAdaKegiatan] = useState(false);
   const [showErrors, setShowErrors] = useState(false);
   const [toast, setToast] = useState('');
